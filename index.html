@@ -531,8 +531,13 @@
 <body>
   <!-- Nhạc nền tích hợp trực tiếp (không có nút bật/tắt) -->
   <audio id="bg-music" loop preload="auto">
-    <source src="nhac.mp3" type="audio/mpeg" />
-    <source src="style/nhac.mp3" type="audio/mpeg" />
+<!-- Nhạc nền: file nhac.mp3 nằm trong thư mục style/ -->
+<audio id="bg-music" loop preload="auto" playsinline>
+  <source src="./style/nhac.mp3" type="audio/mpeg" />
+  <source src="./style/nhac" type="audio/mpeg" />
+  <source src="./nhac.mp3" type="audio/mpeg" />
+  <source src="./nhac" type="audio/mpeg" />
+</audio>
   </audio>
 
   <!-- Canvas 3D -->
