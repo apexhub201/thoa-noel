@@ -6,15 +6,13 @@
   <meta name="theme-color" content="#07030d" />
   <title>Christmas Surprise for Thoa 🎄</title>
 
-  <!-- Font tròn trịa, đáng yêu, hỗ trợ hoàn hảo tiếng Việt -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style/style.css" />
 </head>
 <body>
-  <!-- Lớp nền không gian & Canvas Particle chính -->
   <div class="ambient-bg" aria-hidden="true"></div>
   <canvas id="scene-canvas" aria-hidden="true"></canvas>
 
@@ -31,14 +29,140 @@
             <stop offset="100%" stop-color="#ff6eb4" />
           </linearGradient>
         </defs>
-        <!-- Quai ổ khóa -->
         <path class="lock-shackle" d="M21 28V20.5C21 14.1487 26.1487 9 32.5 9C38.8513 9 44 14.1487 44 20.5V28" stroke="url(#lockGrad)" stroke-width="4.5" stroke-linecap="round" />
-        <!-- Thân ổ khóa bo tròn dễ thương -->
         <rect x="14" y="27" width="37" height="28" rx="11" fill="url(#lockGrad)" fill-opacity="0.22" stroke="url(#lockGrad)" stroke-width="3.6" />
-        <!-- Lỗ khóa hình trái tim nhỏ -->
         <path d="M32.5 46.8C32.5 46.8 25.5 42.3 25.5 37.8C25.5 35.4 27.3 33.8 29.5 33.8C30.9 33.8 31.9 34.5 32.5 35.5C33.1 34.5 34.1 33.8 35.5 33.8C37.7 33.8 39.5 35.4 39.5 37.8C39.5 42.3 32.5 46.8 32.5 46.8Z" fill="#fff5fa" />
       </svg>
     </button>
+  </div>
+
+  <!-- Cảnh 1 & Cảnh 2: Phong cảnh chữ bong bóng kẹo 3D sắc nét giống ảnh mẫu -->
+  <div id="candy-text-stage" class="stage-layer" aria-hidden="true">
+    <div id="candy-scene-box" class="candy-scene-box">
+      <!-- Phụ kiện Giáng Sinh 3D xung quanh chữ (Mũ Noel, kẹo gậy, bánh gừng, cây thông mini, hộp quà, sao) -->
+      <svg class="deco deco-hat" viewBox="0 0 150 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="dRed" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff7888" />
+            <stop offset="45%" stop-color="#f01f3a" />
+            <stop offset="100%" stop-color="#9e081c" />
+          </linearGradient>
+          <linearGradient id="dWhite" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#e7d9f2" />
+          </linearGradient>
+        </defs>
+        <g transform="rotate(-16 75 58)">
+          <path d="M24 68 C26 18 82 -2 118 28 C128 38 134 52 138 66 Z" fill="url(#dRed)" />
+          <path d="M44 34 C58 18 82 14 100 24" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.5" fill="none" />
+          <circle cx="16" cy="70" r="15" fill="url(#dWhite)" />
+          <g fill="url(#dWhite)">
+            <circle cx="40" cy="68" r="13" />
+            <circle cx="60" cy="66" r="14" />
+            <circle cx="80" cy="65" r="14" />
+            <circle cx="100" cy="66" r="14" />
+            <circle cx="120" cy="68" r="13" />
+            <circle cx="134" cy="70" r="11" />
+          </g>
+        </g>
+      </svg>
+
+      <svg class="deco deco-cane" viewBox="0 0 90 150" aria-hidden="true">
+        <defs>
+          <clipPath id="dCaneClip">
+            <path d="M52 136 L34 62 C28 40 42 22 61 24 C77 26 84 42 80 55 C77 63 66 63 65 54 C65 48 61 42 55 42 C48 42 46 50 49 60 L69 130 C72 140 55 146 52 136 Z" />
+          </clipPath>
+        </defs>
+        <g transform="translate(26, 22) rotate(-25)">
+          <path d="M0 0 C-10 -12 -24 -10 -26 2 C-14 8 -6 8 0 0 Z" fill="#22c55e" />
+          <path d="M0 0 C10 -12 24 -10 26 2 C14 8 6 8 0 0 Z" fill="#16a34a" />
+          <circle cx="0" cy="2" r="5" fill="#f01f3a" />
+          <circle cx="-5" cy="-4" r="4" fill="#ff5470" />
+          <circle cx="5" cy="-4" r="4" fill="#d90b2a" />
+        </g>
+        <path d="M52 136 L34 62 C28 40 42 22 61 24 C77 26 84 42 80 55 C77 63 66 63 65 54 C65 48 61 42 55 42 C48 42 46 50 49 60 L69 130 C72 140 55 146 52 136 Z" fill="#fff7fc" />
+        <g clip-path="url(#dCaneClip)" stroke="#f01f3a" stroke-width="9">
+          <line x1="20" y1="36" x2="90" y2="18" />
+          <line x1="22" y1="58" x2="92" y2="40" />
+          <line x1="26" y1="80" x2="96" y2="62" />
+          <line x1="30" y1="102" x2="100" y2="84" />
+          <line x1="34" y1="124" x2="104" y2="106" />
+        </g>
+      </svg>
+
+      <svg class="deco deco-ginger" viewBox="0 0 110 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="dCookie" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f7c28e" />
+            <stop offset="65%" stop-color="#dc884c" />
+            <stop offset="100%" stop-color="#ad5622" />
+          </linearGradient>
+        </defs>
+        <g transform="translate(55, 62) rotate(12)">
+          <rect x="-36" y="-12" width="72" height="19" rx="9.5" fill="url(#dCookie)" />
+          <rect x="-25" y="13" width="19" height="36" rx="9.5" transform="rotate(14 -15 30)" fill="url(#dCookie)" />
+          <rect x="6" y="13" width="19" height="36" rx="9.5" transform="rotate(-14 15 30)" fill="url(#dCookie)" />
+          <rect x="-19" y="-15" width="38" height="42" rx="15" fill="url(#dCookie)" />
+          <circle cx="0" cy="-30" r="22" fill="url(#dCookie)" />
+          <circle cx="-7.5" cy="-34" r="2.8" fill="#3a1608" />
+          <circle cx="7.5" cy="-34" r="2.8" fill="#3a1608" />
+          <ellipse cx="-13" cy="-27" rx="4.2" ry="2.6" fill="#ff7aa8" opacity="0.72" />
+          <ellipse cx="13" cy="-27" rx="4.2" ry="2.6" fill="#ff7aa8" opacity="0.72" />
+          <path d="M-7 -25 Q0 -18 7 -25" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none" />
+          <circle cx="0" cy="-2" r="3.4" fill="#f01f3a" />
+          <circle cx="0" cy="9" r="3.4" fill="#fff5fa" />
+          <circle cx="0" cy="20" r="3.4" fill="#ff7fc1" />
+        </g>
+      </svg>
+
+      <svg class="deco deco-tree" viewBox="0 0 130 155" aria-hidden="true">
+        <defs>
+          <linearGradient id="dTree" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#86efac" />
+            <stop offset="55%" stop-color="#22c55e" />
+            <stop offset="100%" stop-color="#15803d" />
+          </linearGradient>
+        </defs>
+        <g transform="translate(65, 92) rotate(7)">
+          <rect x="-9" y="32" width="18" height="20" rx="5" fill="#9a4d22" />
+          <path d="M0 -52 C18 -34 35 -18 41 -7 C20 -1 -20 -1 -41 -7 C-35 -18 -18 -34 0 -52 Z" fill="url(#dTree)" />
+          <path d="M0 -30 C22 -10 43 6 49 17 C22 24 -22 24 -49 17 C-43 6 -22 -10 0 -30 Z" fill="url(#dTree)" />
+          <path d="M0 -8 C26 12 48 26 54 38 C24 46 -24 46 -54 38 C-48 26 -26 12 0 -8 Z" fill="url(#dTree)" />
+          <circle cx="-11" cy="-14" r="4.6" fill="#f01f3a" />
+          <circle cx="13" cy="-11" r="4.4" fill="#fde047" />
+          <circle cx="-20" cy="10" r="4.8" fill="#ff8ad4" />
+          <circle cx="4" cy="12" r="5" fill="#fff" />
+          <circle cx="23" cy="10" r="4.6" fill="#f01f3a" />
+          <circle cx="-26" cy="29" r="4.8" fill="#fde047" />
+          <circle cx="-2" cy="31" r="4.8" fill="#ff7fc1" />
+          <circle cx="20" cy="29" r="5" fill="#fff" />
+          <polygon points="0,-72 5,-59 18,-59 7,-51 11,-38 0,-46 -11,-38 -7,-51 -18,-59 -5,-59" fill="#fde047" />
+        </g>
+      </svg>
+
+      <svg class="deco deco-gift" viewBox="0 0 90 90" aria-hidden="true">
+        <g transform="translate(45, 50) rotate(-13)">
+          <rect x="-26" y="-20" width="52" height="44" rx="8" fill="#ff6eb4" />
+          <rect x="-30" y="-26" width="60" height="14" rx="5.5" fill="#ffa3d4" />
+          <rect x="-6.5" y="-26" width="13" height="50" fill="#fff7fb" />
+          <rect x="-26" y="-3" width="52" height="9" fill="#fff7fb" opacity="0.92" />
+          <path d="M0 -26 C-15 -42 -28 -33 -17 -22 C-11 -17 -4 -21 0 -26 Z" fill="#f01f3a" />
+          <path d="M0 -26 C15 -42 28 -33 17 -22 C11 -17 4 -21 0 -26 Z" fill="#f01f3a" />
+          <circle cx="0" cy="-25" r="4.5" fill="#ffd1e8" />
+        </g>
+      </svg>
+
+      <!-- Ngôi sao nhỏ lấp lánh nhẹ quanh chữ -->
+      <span class="mini-star ms1">✦</span>
+      <span class="mini-star ms2">✦</span>
+      <span class="mini-star ms3">✦</span>
+      <span class="mini-star ms4">✦</span>
+      <span class="mini-star ms5">✦</span>
+      <span class="mini-star ms6">✦</span>
+
+      <!-- Nội dung chữ 2 hàng được sinh tự động theo từng chữ cái màu kẹo -->
+      <div id="candy-lines" class="candy-lines"></div>
+    </div>
   </div>
 
   <!-- Cảnh 3: Merry Christmas Bubble 3D Candy (SVG thủ công theo mẫu tham khảo) -->
@@ -46,43 +170,42 @@
     <div class="merry-wrapper">
       <svg id="merry-svg" viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Merry Christmas">
         <defs>
-          <!-- Gradients kẹo ngọt 3D -->
           <linearGradient id="candyPink" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#ffc9e6" />
-            <stop offset="35%" stop-color="#ff7fc1" />
-            <stop offset="85%" stop-color="#f2449b" />
-            <stop offset="100%" stop-color="#bf1d6f" />
+            <stop offset="0%" stop-color="#ffcce8" />
+            <stop offset="38%" stop-color="#ff80c2" />
+            <stop offset="86%" stop-color="#e83b92" />
+            <stop offset="100%" stop-color="#ab1560" />
           </linearGradient>
 
           <linearGradient id="candyRed" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#ff8a96" />
-            <stop offset="30%" stop-color="#ff2943" />
-            <stop offset="82%" stop-color="#d40b24" />
-            <stop offset="100%" stop-color="#8c0416" />
+            <stop offset="0%" stop-color="#ff8592" />
+            <stop offset="32%" stop-color="#f2213b" />
+            <stop offset="84%" stop-color="#c40a21" />
+            <stop offset="100%" stop-color="#7d0413" />
           </linearGradient>
 
           <linearGradient id="candyWhite" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#ffffff" />
-            <stop offset="55%" stop-color="#fff2fb" />
-            <stop offset="100%" stop-color="#d8c3eb" />
+            <stop offset="58%" stop-color="#fff2fa" />
+            <stop offset="100%" stop-color="#d4bee6" />
           </linearGradient>
 
           <linearGradient id="candyLavender" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#f3d4ff" />
-            <stop offset="40%" stop-color="#e879f9" />
-            <stop offset="85%" stop-color="#c026d3" />
-            <stop offset="100%" stop-color="#86198f" />
+            <stop offset="0%" stop-color="#f4d6ff" />
+            <stop offset="42%" stop-color="#e074f5" />
+            <stop offset="86%" stop-color="#b522c9" />
+            <stop offset="100%" stop-color="#7b1485" />
           </linearGradient>
 
           <linearGradient id="cookieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#f7be88" />
-            <stop offset="60%" stop-color="#df8c51" />
-            <stop offset="100%" stop-color="#b45d28" />
+            <stop offset="60%" stop-color="#dc884c" />
+            <stop offset="100%" stop-color="#ab5420" />
           </linearGradient>
 
           <linearGradient id="treeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#86efac" />
-            <stop offset="50%" stop-color="#22c55e" />
+            <stop offset="52%" stop-color="#22c55e" />
             <stop offset="100%" stop-color="#15803d" />
           </linearGradient>
 
@@ -95,19 +218,19 @@
           <linearGradient id="giftPink" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#ffd1e8" />
             <stop offset="55%" stop-color="#ff6bb5" />
-            <stop offset="100%" stop-color="#db2777" />
+            <stop offset="100%" stop-color="#d42474" />
           </linearGradient>
 
-          <!-- Filter tạo khối nổi bóng kẹo 3D -->
-          <filter id="candyGloss" x="-20%" y="-20%" width="140%" height="145%">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="blur" />
-            <feOffset in="blur" dx="0" dy="7" result="shadowOffset" />
-            <feFlood flood-color="#2b041c" flood-opacity="0.72" result="shadowColor" />
+          <!-- Filter tạo khối nổi bóng kẹo 3D sắc nét, giảm chói -->
+          <filter id="candyGloss" x="-16%" y="-16%" width="132%" height="138%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="blur" />
+            <feOffset in="blur" dx="0" dy="6" result="shadowOffset" />
+            <feFlood flood-color="#1e0315" flood-opacity="0.78" result="shadowColor" />
             <feComposite in="shadowColor" in2="shadowOffset" operator="in" result="dropShadow" />
 
-            <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="specBlur" />
-            <feSpecularLighting in="specBlur" surfaceScale="5" specularConstant="0.85" specularExponent="22" lighting-color="#ffffff" result="specOut">
-              <fePointLight x="360" y="-120" z="260" />
+            <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="specBlur" />
+            <feSpecularLighting in="specBlur" surfaceScale="4" specularConstant="0.55" specularExponent="26" lighting-color="#ffffff" result="specOut">
+              <fePointLight x="360" y="-140" z="280" />
             </feSpecularLighting>
             <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specClip" />
 
@@ -118,62 +241,40 @@
             </feMerge>
           </filter>
 
-          <filter id="softSparkleGlow" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="4" result="g" />
-            <feMerge>
-              <feMergeNode in="g" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-
-          <!-- Clip path cho sọc kẹo gậy -->
           <clipPath id="caneClip">
             <path d="M126 364 L106 286 C100 264 114 246 134 248 C151 250 159 266 155 280 C152 288 140 288 139 278 C139 272 135 266 129 266 C122 266 120 274 123 284 L144 358 C147 368 129 374 126 364 Z" />
           </clipPath>
         </defs>
 
-        <!-- ===== HÀNG 1: MERRY ===== -->
-        <g filter="url(#candyGloss)" class="bubble-row-top">
-          <!-- M (Hồng pastel) -->
+        <!-- HÀNG 1: MERRY -->
+        <g filter="url(#candyGloss)">
           <g transform="translate(212, 184) rotate(-6)">
-            <text class="bubble-letter" x="0" y="0" font-size="136" fill="url(#candyPink)" stroke="#ffabd8" stroke-width="5">M</text>
-            <path d="M-40 -76 C-34 -88 -22 -84 -20 -72" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" opacity="0.72" fill="none" />
+            <text class="bubble-letter" x="0" y="0" font-size="136" fill="url(#candyPink)" stroke="#9e1959" stroke-width="5">M</text>
+            <path d="M-40 -76 C-34 -88 -22 -84 -20 -72" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.65" fill="none" />
           </g>
-
-          <!-- e (Đỏ cherry) -->
           <g transform="translate(316, 178) rotate(3)">
-            <text class="bubble-letter" x="0" y="0" font-size="126" fill="url(#candyRed)" stroke="#ff6b7c" stroke-width="4.5">e</text>
-            <path d="M-20 -58 C-10 -68 8 -68 18 -58" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.65" fill="none" />
+            <text class="bubble-letter" x="0" y="0" font-size="126" fill="url(#candyRed)" stroke="#7a0615" stroke-width="4.5">e</text>
+            <path d="M-20 -58 C-10 -68 8 -68 18 -58" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.58" fill="none" />
           </g>
-
-          <!-- r (Trắng kem) -->
           <g transform="translate(392, 176) rotate(-3)">
-            <text class="bubble-letter" x="0" y="0" font-size="126" fill="url(#candyWhite)" stroke="#ffffff" stroke-width="4.5">r</text>
-            <path d="M-12 -58 C-4 -66 8 -66 16 -58" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.85" fill="none" />
+            <text class="bubble-letter" x="0" y="0" font-size="126" fill="url(#candyWhite)" stroke="#9c82b3" stroke-width="4.5">r</text>
+            <path d="M-12 -58 C-4 -66 8 -66 16 -58" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.8" fill="none" />
           </g>
-
-          <!-- r (Hồng pastel) -->
           <g transform="translate(454, 174) rotate(4)">
-            <text class="bubble-letter" x="0" y="0" font-size="126" fill="url(#candyPink)" stroke="#ffabd8" stroke-width="4.5">r</text>
-            <path d="M-12 -58 C-4 -66 8 -66 16 -58" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.7" fill="none" />
+            <text class="bubble-letter" x="0" y="0" font-size="126" fill="url(#candyPink)" stroke="#9e1959" stroke-width="4.5">r</text>
+            <path d="M-12 -58 C-4 -66 8 -66 16 -58" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.65" fill="none" />
           </g>
-
-          <!-- y (Đỏ cherry) -->
           <g transform="translate(526, 178) rotate(-4)">
-            <text class="bubble-letter" x="0" y="0" font-size="126" fill="url(#candyRed)" stroke="#ff6b7c" stroke-width="4.5">y</text>
-            <path d="M-24 -56 C-20 -64 -10 -64 -8 -54" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.65" fill="none" />
+            <text class="bubble-letter" x="0" y="0" font-size="126" fill="url(#candyRed)" stroke="#7a0615" stroke-width="4.5">y</text>
+            <path d="M-24 -56 C-20 -64 -10 -64 -8 -54" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.58" fill="none" />
           </g>
         </g>
 
-        <!-- ===== MŨ NOEL ĐỘI LÊN CHỮ M ===== -->
+        <!-- MŨ NOEL ĐỘI LÊN CHỮ M -->
         <g filter="url(#candyGloss)" transform="translate(132, 62) rotate(-18)">
-          <!-- Thân mũ đỏ -->
           <path d="M22 68 C22 18 76 -4 114 28 C126 38 134 52 138 66 Z" fill="url(#candyRed)" />
-          <path d="M40 34 C54 18 78 14 96 24" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.55" fill="none" />
-          <!-- Quả bông trắng bên trái -->
+          <path d="M40 34 C54 18 78 14 96 24" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" opacity="0.5" fill="none" />
           <circle cx="14" cy="70" r="17" fill="url(#candyWhite)" />
-          <circle cx="9" cy="64" r="5" fill="#ffffff" opacity="0.85" />
-          <!-- Viền lông trắng xốp -->
           <g fill="url(#candyWhite)">
             <circle cx="38" cy="68" r="14" />
             <circle cx="58" cy="66" r="15" />
@@ -184,64 +285,51 @@
           </g>
         </g>
 
-        <!-- ===== BÁNH GỪNG ĐÁNG YÊU ===== -->
+        <!-- BÁNH GỪNG -->
         <g filter="url(#candyGloss)" transform="translate(612, 162) rotate(14)">
-          <!-- Tay & Chân -->
           <rect x="-38" y="-12" width="76" height="20" rx="10" fill="url(#cookieGrad)" />
           <rect x="-26" y="14" width="20" height="38" rx="10" transform="rotate(14 -16 32)" fill="url(#cookieGrad)" />
           <rect x="6" y="14" width="20" height="38" rx="10" transform="rotate(-14 16 32)" fill="url(#cookieGrad)" />
-          <!-- Thân -->
           <rect x="-20" y="-16" width="40" height="44" rx="16" fill="url(#cookieGrad)" />
-          <!-- Đầu -->
           <circle cx="0" cy="-32" r="23" fill="url(#cookieGrad)" />
-          <!-- Mặt cười & Má hồng -->
           <circle cx="-8" cy="-36" r="3" fill="#3a1608" />
           <circle cx="8" cy="-36" r="3" fill="#3a1608" />
-          <circle cx="-9" cy="-37" r="1" fill="#ffffff" />
-          <circle cx="7" cy="-37" r="1" fill="#ffffff" />
           <ellipse cx="-14" cy="-29" rx="4.5" ry="2.8" fill="#ff7aa8" opacity="0.7" />
           <ellipse cx="14" cy="-29" rx="4.5" ry="2.8" fill="#ff7aa8" opacity="0.7" />
           <path d="M-8 -27 Q0 -19 8 -27" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" />
-          <!-- Cúc áo kẹo -->
-          <circle cx="0" cy="-3" r="3.6" fill="#ff2943" />
+          <circle cx="0" cy="-3" r="3.6" fill="#f01f3a" />
           <circle cx="0" cy="8" r="3.6" fill="#fff5fa" />
           <circle cx="0" cy="19" r="3.6" fill="#ff7fc1" />
         </g>
 
-        <!-- ===== CÂY THÔNG MINI BÊN PHẢI ===== -->
+        <!-- CÂY THÔNG MINI BÊN PHẢI -->
         <g filter="url(#candyGloss)" transform="translate(706, 204) rotate(8)">
-          <!-- Thân gỗ -->
           <rect x="-10" y="34" width="20" height="22" rx="5" fill="#9a4d22" />
-          <!-- 3 tầng lá bo tròn -->
           <path d="M0 -56 C20 -36 38 -20 44 -8 C22 -2 -22 -2 -44 -8 C-38 -20 -20 -36 0 -56 Z" fill="url(#treeGrad)" />
           <path d="M0 -34 C24 -12 46 6 52 18 C24 25 -24 25 -52 18 C-46 6 -24 -12 0 -34 Z" fill="url(#treeGrad)" />
           <path d="M0 -10 C28 12 52 28 58 40 C26 48 -26 48 -58 40 C-52 28 -28 12 0 -10 Z" fill="url(#treeGrad)" />
-          <!-- Trái châu nhiều màu -->
-          <circle cx="-12" cy="-16" r="5" fill="#ff2943" />
+          <circle cx="-12" cy="-16" r="5" fill="#f01f3a" />
           <circle cx="14" cy="-12" r="4.8" fill="#fde047" />
           <circle cx="-22" cy="10" r="5.2" fill="#ff8ad4" />
           <circle cx="4" cy="12" r="5.5" fill="#ffffff" />
-          <circle cx="25" cy="10" r="5" fill="#ff2943" />
+          <circle cx="25" cy="10" r="5" fill="#f01f3a" />
           <circle cx="-30" cy="31" r="5.2" fill="#fde047" />
           <circle cx="-4" cy="34" r="5" fill="#ff7fc1" />
           <circle cx="22" cy="31" r="5.5" fill="#ffffff" />
-          <!-- Ngôi sao đỉnh cây -->
           <polygon points="0,-78 5,-64 20,-64 8,-55 13,-41 0,-50 -13,-41 -8,-55 -20,-64 -5,-64" fill="url(#goldStar)" />
         </g>
 
-        <!-- ===== KẸO GẬY & LÁ NHỰA RUỒI BÊN TRÁI ===== -->
+        <!-- KẸO GẬY & LÁ NHỰA RUỒI -->
         <g filter="url(#candyGloss)">
-          <!-- Lá nhựa ruồi trên kẹo gậy -->
           <g transform="translate(128, 224) rotate(-25)">
             <path d="M0 0 C-12 -14 -28 -12 -32 0 C-20 8 -8 10 0 0 Z" fill="#22c55e" />
             <path d="M0 0 C12 -14 28 -12 32 0 C20 8 8 10 0 0 Z" fill="#16a34a" />
-            <circle cx="0" cy="2" r="5.5" fill="#ff2943" />
+            <circle cx="0" cy="2" r="5.5" fill="#f01f3a" />
             <circle cx="-6" cy="-4" r="4.5" fill="#ff4d6d" />
-            <circle cx="6" cy="-4" r="4.5" fill="#e11d48" />
+            <circle cx="6" cy="-4" r="4.5" fill="#d90b2a" />
           </g>
-          <!-- Kẹo gậy sọc đỏ trắng -->
           <path d="M126 364 L106 286 C100 264 114 246 134 248 C151 250 159 266 155 280 C152 288 140 288 139 278 C139 272 135 266 129 266 C122 266 120 274 123 284 L144 358 C147 368 129 374 126 364 Z" fill="url(#candyWhite)" />
-          <g clip-path="url(#caneClip)" stroke="#ff223d" stroke-width="10">
+          <g clip-path="url(#caneClip)" stroke="#f01f3a" stroke-width="10">
             <line x1="90" y1="262" x2="165" y2="242" />
             <line x1="92" y1="286" x2="167" y2="266" />
             <line x1="96" y1="310" x2="171" y2="290" />
@@ -250,83 +338,61 @@
           </g>
         </g>
 
-        <!-- ===== HÀNG 2: CHRISTMAS ===== -->
-        <g filter="url(#candyGloss)" class="bubble-row-bottom">
-          <!-- C (Trắng kem ánh tím) -->
+        <!-- HÀNG 2: CHRISTMAS -->
+        <g filter="url(#candyGloss)">
           <g transform="translate(214, 336) rotate(-5)">
-            <text class="bubble-letter" x="0" y="0" font-size="146" fill="url(#candyWhite)" stroke="#ffffff" stroke-width="5">C</text>
-            <path d="M-24 -86 C-4 -102 22 -96 34 -80" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.9" fill="none" />
+            <text class="bubble-letter" x="0" y="0" font-size="146" fill="url(#candyWhite)" stroke="#9c82b3" stroke-width="5">C</text>
+            <path d="M-24 -86 C-4 -102 22 -96 34 -80" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" opacity="0.85" fill="none" />
           </g>
-
-          <!-- h (Đỏ cherry) -->
           <g transform="translate(306, 332) rotate(2)">
-            <text class="bubble-letter" x="0" y="0" font-size="122" fill="url(#candyRed)" stroke="#ff6b7c" stroke-width="4.5">h</text>
+            <text class="bubble-letter" x="0" y="0" font-size="122" fill="url(#candyRed)" stroke="#7a0615" stroke-width="4.5">h</text>
           </g>
-
-          <!-- r (Trắng kem) -->
           <g transform="translate(376, 330) rotate(-3)">
-            <text class="bubble-letter" x="0" y="0" font-size="120" fill="url(#candyWhite)" stroke="#ffffff" stroke-width="4.5">r</text>
+            <text class="bubble-letter" x="0" y="0" font-size="120" fill="url(#candyWhite)" stroke="#9c82b3" stroke-width="4.5">r</text>
           </g>
-
-          <!-- i (Hồng pastel + dấu chấm hình trái tim trắng!) -->
           <g transform="translate(422, 330) rotate(2)">
-            <rect x="-15" y="-62" width="30" height="66" rx="15" fill="url(#candyPink)" stroke="#ffabd8" stroke-width="4" />
-            <path d="M-5 -50 L-5 -20" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.65" />
-            <!-- Trái tim thay dấu chấm chữ i -->
-            <path d="M0 -72 C0 -72 -18 -84 -18 -96 C-18 -104 -11 -109 -5 -107 C-2 -106 0 -103 0 -100 C0 -103 2 -106 5 -107 C11 -109 18 -104 18 -96 C18 -84 0 -72 0 -72 Z" fill="url(#candyWhite)" stroke="#ffffff" stroke-width="2" />
+            <rect x="-15" y="-62" width="30" height="66" rx="15" fill="url(#candyPink)" stroke="#9e1959" stroke-width="3.5" />
+            <path d="M-5 -50 L-5 -20" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+            <path d="M0 -72 C0 -72 -18 -84 -18 -96 C-18 -104 -11 -109 -5 -107 C-2 -106 0 -103 0 -100 C0 -103 2 -106 5 -107 C11 -109 18 -104 18 -96 C18 -84 0 -72 0 -72 Z" fill="url(#candyWhite)" stroke="#9c82b3" stroke-width="2" />
           </g>
-
-          <!-- s (Đỏ cherry) -->
           <g transform="translate(476, 330) rotate(-3)">
-            <text class="bubble-letter" x="0" y="0" font-size="120" fill="url(#candyRed)" stroke="#ff6b7c" stroke-width="4.5">s</text>
+            <text class="bubble-letter" x="0" y="0" font-size="120" fill="url(#candyRed)" stroke="#7a0615" stroke-width="4.5">s</text>
           </g>
-
-          <!-- t (Tím hồng kẹo) -->
           <g transform="translate(534, 329) rotate(4)">
-            <text class="bubble-letter" x="0" y="0" font-size="122" fill="url(#candyLavender)" stroke="#f5b8ff" stroke-width="4.5">t</text>
+            <text class="bubble-letter" x="0" y="0" font-size="122" fill="url(#candyLavender)" stroke="#73137d" stroke-width="4.5">t</text>
           </g>
-
-          <!-- m (Trắng kem) -->
           <g transform="translate(612, 332) rotate(-2)">
-            <text class="bubble-letter" x="0" y="0" font-size="116" fill="url(#candyWhite)" stroke="#ffffff" stroke-width="4.5">m</text>
+            <text class="bubble-letter" x="0" y="0" font-size="116" fill="url(#candyWhite)" stroke="#9c82b3" stroke-width="4.5">m</text>
           </g>
-
-          <!-- a (Đỏ cherry) -->
           <g transform="translate(684, 336) rotate(4)">
-            <text class="bubble-letter" x="0" y="0" font-size="116" fill="url(#candyRed)" stroke="#ff6b7c" stroke-width="4.5">a</text>
+            <text class="bubble-letter" x="0" y="0" font-size="116" fill="url(#candyRed)" stroke="#7a0615" stroke-width="4.5">a</text>
           </g>
-
-          <!-- s (Hồng pastel) -->
           <g transform="translate(744, 342) rotate(-5)">
-            <text class="bubble-letter" x="0" y="0" font-size="114" fill="url(#candyPink)" stroke="#ffabd8" stroke-width="4.5">s</text>
+            <text class="bubble-letter" x="0" y="0" font-size="114" fill="url(#candyPink)" stroke="#9e1959" stroke-width="4.5">s</text>
           </g>
         </g>
 
-        <!-- Nhánh nhựa ruồi nhỏ phía trên chữ m-a -->
+        <!-- NHÁNH NHỰA RUỒI NHỎ -->
         <g filter="url(#candyGloss)" transform="translate(658, 250) rotate(12)">
           <path d="M0 0 C-10 -12 -24 -10 -26 2 C-14 8 -6 8 0 0 Z" fill="#22c55e" />
           <path d="M0 0 C10 -12 24 -10 26 2 C14 8 6 8 0 0 Z" fill="#16a34a" />
-          <circle cx="0" cy="2" r="4.5" fill="#ff2943" />
+          <circle cx="0" cy="2" r="4.5" fill="#f01f3a" />
           <circle cx="6" cy="-3" r="3.8" fill="#ff5c7c" />
         </g>
 
-        <!-- ===== HỘP QUÀ BÊN PHẢI ===== -->
+        <!-- HỘP QUÀ BÊN PHẢI -->
         <g filter="url(#candyGloss)" transform="translate(778, 286) rotate(-14)">
-          <!-- Hộp -->
           <rect x="-28" y="-22" width="56" height="48" rx="9" fill="url(#giftPink)" />
-          <!-- Nắp -->
           <rect x="-32" y="-28" width="64" height="15" rx="6" fill="#ff9ed2" />
-          <!-- Ruy băng trắng -->
           <rect x="-7" y="-28" width="14" height="54" fill="#fff7fb" />
-          <rect x="-28" y="-4" width="56" height="10" fill="#fff7fb" opacity="0.9" />
-          <!-- Nơ hồng đậm -->
-          <path d="M0 -28 C-16 -46 -30 -36 -18 -24 C-12 -19 -4 -23 0 -28 Z" fill="#ff3b8d" />
-          <path d="M0 -28 C16 -46 30 -36 18 -24 C12 -19 4 -23 0 -28 Z" fill="#ff3b8d" />
+          <rect x="-28" y="-4" width="56" height="10" fill="#fff7fb" opacity="0.92" />
+          <path d="M0 -28 C-16 -46 -30 -36 -18 -24 C-12 -19 -4 -23 0 -28 Z" fill="#f01f3a" />
+          <path d="M0 -28 C16 -46 30 -36 18 -24 C12 -19 4 -23 0 -28 Z" fill="#f01f3a" />
           <circle cx="0" cy="-27" r="5" fill="#ffd1e8" />
         </g>
 
-        <!-- ===== CÁC NGÔI SAO LẤP LÁNH XUNG QUANH ===== -->
-        <g filter="url(#softSparkleGlow)" class="merry-sparkles">
+        <!-- NGÔI SAO LẤP LÁNH NHẸ -->
+        <g class="merry-sparkles">
           <path class="twinkle t1" d="M312 68 L316 82 L330 86 L316 90 L312 104 L308 90 L294 86 L308 82 Z" fill="#ff9ed2" />
           <path class="twinkle t2" d="M578 88 L581 97 L590 100 L581 103 L578 112 L575 103 L566 100 L575 97 Z" fill="#ffffff" />
           <path class="twinkle t3" d="M758 188 L761 196 L769 199 L761 202 L758 210 L755 202 L747 199 L755 196 Z" fill="#ff5470" />
@@ -335,7 +401,6 @@
           <path class="twinkle t6" d="M406 364 L410 375 L421 379 L410 383 L406 394 L402 383 L391 379 L402 375 Z" fill="#e9b5ff" />
           <path class="twinkle t7" d="M590 376 L593 385 L602 388 L593 391 L590 400 L587 391 L578 388 L587 385 Z" fill="#ff9ed2" />
           <path class="twinkle t8" d="M776 356 L779 364 L787 367 L779 370 L776 378 L773 370 L765 367 L773 364 Z" fill="#ff5470" />
-          <path class="twinkle t2" d="M108 186 L111 193 L118 196 L111 199 L108 206 L105 199 L98 196 L105 193 Z" fill="#ffb8dc" />
         </g>
       </svg>
     </div>
@@ -347,8 +412,6 @@
     <div id="photo-field" class="photo-field"></div>
   </div>
 
-  
-  <!-- Nhạc nền tự động phát khi nhấn nút mở khóa -->
   <audio id="bg-music" src="style/nhac.mp3" loop preload="auto"></audio>
 
   <script src="style/script.js"></script>
