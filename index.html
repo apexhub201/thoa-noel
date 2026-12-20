@@ -3,2384 +3,353 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Giáng Sinh An Lành</title>
+  <meta name="theme-color" content="#07030d" />
+  <title>Christmas Surprise for Thoa 🎄</title>
 
+  <!-- Font tròn trịa, đáng yêu, hỗ trợ hoàn hảo tiếng Việt -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
 
-  <style>
-    :root {
-      --midnight-deep: #030712;
-      --midnight-mid: #08142b;
-      --champagne: #f5c869;
-      --silver: #eef5ff;
-      --pink-paper-top: #fffdfd;
-      --pink-paper-mid: #fff3f8;
-      --pink-paper-bot: #fce4ef;
-      --pink-accent: #e57ba5;
-      --pink-deep: #b84b78;
-      --ink-rose: #5c2b40;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #0a1836 0%, #050c1d 56%, #02050e 100%);
-      font-family: 'Be Vietnam Pro', sans-serif;
-      color: var(--silver);
-    }
-
-    #scene-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 1;
-      touch-action: none;
-    }
-
-    #webcam-video {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-      left: -9999px;
-      top: -9999px;
-    }
-
-    #start-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at center, rgba(3, 8, 22, 0.14) 0%, rgba(2, 6, 16, 0.56) 100%);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
-    }
-
-    #start-overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    #start-btn {
-      position: relative;
-      padding: 14px 34px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.94);
-      background: rgba(6, 15, 34, 0.42);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #ffffff;
-      font-family: 'Be Vietnam Pro', sans-serif;
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow:
-        0 0 24px rgba(255, 255, 255, 0.14),
-        inset 0 0 12px rgba(255, 255, 255, 0.08);
-      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    #start-btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      background: rgba(255, 255, 255, 0.12);
-      box-shadow:
-        0 0 32px rgba(255, 255, 255, 0.28),
-        inset 0 0 16px rgba(255, 255, 255, 0.16);
-    }
-
-    #start-btn:active {
-      transform: scale(0.98);
-    }
-
-    #hand-toggle-btn {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 25;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(6, 15, 34, 0.58);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: rgba(244, 248, 255, 0.94);
-      font-family: 'Be Vietnam Pro', sans-serif;
-      font-size: 11.5px;
-      font-weight: 400;
-      line-height: 1.2;
-      white-space: nowrap;
-      cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.5s ease, border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
-    }
-
-    #hand-toggle-btn.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    #hand-toggle-btn:hover {
-      background: rgba(14, 30, 62, 0.75);
-      border-color: rgba(255, 255, 255, 0.42);
-    }
-
-    #hand-toggle-btn .status-dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      min-width: 7px;
-      min-height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      background-color: #ffffff;
-      box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
-      transition: background-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    #hand-toggle-btn.active .status-dot {
-      background-color: #34d399;
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.95);
-    }
-
-    #hand-toggle-btn .btn-label {
-      display: inline-block;
-      line-height: 1.2;
-    }
-
-    #hand-preview-box {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 24;
-      width: 184px;
-      height: 142px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: radial-gradient(circle at 50% 45%, rgba(12, 26, 56, 0.66) 0%, rgba(4, 10, 24, 0.82) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow:
-        0 12px 32px rgba(0, 0, 0, 0.45),
-        inset 0 0 18px rgba(255, 255, 255, 0.04);
-      overflow: hidden;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(10px) scale(0.96);
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-
-    #hand-preview-box.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    #hand-preview-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    #hand-gesture-tag {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 7px;
-      text-align: center;
-      font-size: 10.5px;
-      font-weight: 400;
-      letter-spacing: 0.4px;
-      color: rgba(235, 244, 255, 0.76);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
-    }
-
-    #hand-cursor {
-      position: fixed;
-      left: 0;
-      top: 0;
-      width: 52px;
-      height: 52px;
-      margin-left: -26px;
-      margin-top: -26px;
-      z-index: 22;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.22s ease;
-      will-change: transform;
-    }
-
-    #hand-cursor.visible {
-      opacity: 1;
-    }
-
-    #hand-cursor .cursor-core {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 9px;
-      height: 9px;
-      margin-left: -4.5px;
-      margin-top: -4.5px;
-      border-radius: 50%;
-      background: #fff7fb;
-      box-shadow: 0 0 12px rgba(255, 214, 232, 0.95), 0 0 22px rgba(245, 200, 105, 0.78);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    #hand-cursor.ok-mode .cursor-core {
-      transform: scale(1.25);
-      background: #ffd1e6;
-    }
-
-    #hand-cursor svg {
-      width: 52px;
-      height: 52px;
-      transform: rotate(-90deg);
-    }
-
-    #hand-cursor .ring-bg {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.2);
-      stroke-width: 1.8;
-    }
-
-    #hand-cursor .ring-progress {
-      fill: none;
-      stroke: #ff9ec9;
-      stroke-width: 2.6;
-      stroke-linecap: round;
-      stroke-dasharray: 125.66;
-      stroke-dashoffset: 125.66;
-      filter: drop-shadow(0 0 6px rgba(255, 158, 201, 0.95));
-      transition: stroke-dashoffset 0.05s linear;
-    }
-
-    #letter-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at center, rgba(255, 214, 232, 0.14) 0%, rgba(5, 10, 24, 0.76) 100%);
-      backdrop-filter: blur(7px);
-      -webkit-backdrop-filter: blur(7px);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
-    }
-
-    #letter-overlay.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    #letter-sparkle-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .letter-stage {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 470px;
-      perspective: 1200px;
-    }
-
-    .letter-card {
-      position: relative;
-      width: 100%;
-      border-radius: 22px;
-      overflow: hidden;
-      background: linear-gradient(165deg, var(--pink-paper-top) 0%, var(--pink-paper-mid) 48%, var(--pink-paper-bot) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
-      box-shadow:
-        0 28px 70px rgba(3, 8, 22, 0.58),
-        0 0 55px rgba(255, 198, 222, 0.36),
-        0 0 95px rgba(255, 232, 194, 0.22),
-        inset 0 0 28px rgba(255, 255, 255, 0.9);
-      transform: translateY(28px) scale(0.92) rotateX(12deg);
-      opacity: 0;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
-    }
-
-    #letter-overlay.open .letter-card {
-      transform: translateY(0) scale(1) rotateX(0deg);
-      opacity: 1;
-    }
-
-    .letter-flap {
-      position: relative;
-      height: 76px;
-      background: linear-gradient(180deg, #ffe2ee 0%, #ffd2e5 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 1px solid rgba(232, 145, 181, 0.25);
-    }
-
-    .letter-flap::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 60%);
-    }
-
-    .wax-seal {
-      position: absolute;
-      top: 48px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%, #ff9ec4 0%, #e06093 58%, #be3f72 100%);
-      border: 2px solid rgba(255, 240, 246, 0.9);
-      box-shadow:
-        0 6px 16px rgba(184, 75, 120, 0.35),
-        inset 0 2px 5px rgba(255, 255, 255, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 3;
-    }
-
-    .wax-seal svg {
-      width: 19px;
-      height: 19px;
-      fill: #fff7fa;
-      filter: drop-shadow(0 1px 2px rgba(130, 35, 74, 0.3));
-    }
-
-    .letter-inner {
-      position: relative;
-      margin: 0 18px 18px 18px;
-      padding: 36px 26px 26px 26px;
-      border-radius: 16px;
-      border: 1px solid rgba(229, 123, 165, 0.28);
-      background: rgba(255, 255, 255, 0.58);
-      text-align: center;
-    }
-
-    .letter-greeting {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--pink-deep);
-      margin-bottom: 14px;
-      letter-spacing: 0.4px;
-    }
-
-    .letter-divider {
-      width: 58px;
-      height: 1.5px;
-      margin: 0 auto 20px auto;
-      background: linear-gradient(90deg, transparent, rgba(229, 123, 165, 0.75), transparent);
-    }
-
-    .letter-message {
-      min-height: 92px;
-      font-family: 'Be Vietnam Pro', sans-serif;
-      font-size: 15.5px;
-      font-weight: 400;
-      line-height: 1.82;
-      color: var(--ink-rose);
-      letter-spacing: 0.15px;
-      margin-bottom: 24px;
-    }
-
-    .letter-message .cursor-blink {
-      display: inline-block;
-      width: 1.5px;
-      height: 1em;
-      background: var(--pink-accent);
-      margin-left: 2px;
-      vertical-align: -2px;
-      animation: blink 0.85s steps(2, start) infinite;
-    }
-
-    @keyframes blink {
-      to { opacity: 0; }
-    }
-
-    .letter-footer-sign {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 17px;
-      color: #9e5473;
-      margin-bottom: 22px;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .letter-footer-sign.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    #close-letter-btn {
-      padding: 10px 28px;
-      border-radius: 999px;
-      border: 1px solid rgba(214, 102, 148, 0.45);
-      background: linear-gradient(135deg, #ffffff 0%, #ffe6f0 100%);
-      color: var(--pink-deep);
-      font-family: 'Be Vietnam Pro', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(214, 102, 148, 0.18);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-    }
-
-    #close-letter-btn:hover {
-      transform: translateY(-1px);
-      background: linear-gradient(135deg, #fff5f9 0%, #ffd8e8 100%);
-      box-shadow: 0 8px 22px rgba(214, 102, 148, 0.28);
-    }
-
-    #close-letter-btn:active {
-      transform: scale(0.97);
-    }
-
-    @media (max-width: 600px) {
-      #hand-toggle-btn {
-        top: 12px;
-        right: 12px;
-        font-size: 11px;
-        padding: 5px 10px;
-        gap: 6px;
-      }
-
-      #hand-preview-box {
-        right: 12px;
-        bottom: 12px;
-        width: 142px;
-        height: 110px;
-        border-radius: 13px;
-      }
-
-      #hand-gesture-tag {
-        font-size: 9.5px;
-        bottom: 5px;
-      }
-
-      #start-btn {
-        padding: 13px 28px;
-        font-size: 13px;
-      }
-
-      .letter-inner {
-        margin: 0 12px 12px 12px;
-        padding: 34px 18px 22px 18px;
-      }
-
-      .letter-greeting {
-        font-size: 22px;
-      }
-
-      .letter-message {
-        font-size: 14.5px;
-        line-height: 1.75;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style/style.css" />
 </head>
 <body>
-  <audio id="bg-music" loop preload="auto" playsinline>
-    <source src="./style/nhac.mp3" type="audio/mpeg" />
-    <source src="style/nhac.mp3" type="audio/mpeg" />
-    <source src="./nhac.mp3" type="audio/mpeg" />
-  </audio>
+  <!-- Lớp nền không gian & Canvas Particle chính -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
 
-  <canvas id="scene-canvas"></canvas>
-
-  <video id="webcam-video" playsinline muted autoplay></video>
-
-  <div id="start-overlay">
-    <button id="start-btn" type="button">Bắt đầu trải nghiệm</button>
+  <!-- Màn hình mở đầu: Duy nhất nút mở khóa ở chính giữa -->
+  <div id="unlock-stage" class="stage-layer active">
+    <button id="unlock-btn" class="unlock-button" type="button" aria-label="Mở khóa món quà Giáng Sinh">
+      <span class="unlock-halo"></span>
+      <span class="unlock-ring"></span>
+      <svg class="lock-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="lockGrad" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fff7fb" />
+            <stop offset="50%" stop-color="#ffb8dc" />
+            <stop offset="100%" stop-color="#ff6eb4" />
+          </linearGradient>
+        </defs>
+        <!-- Quai ổ khóa -->
+        <path class="lock-shackle" d="M21 28V20.5C21 14.1487 26.1487 9 32.5 9C38.8513 9 44 14.1487 44 20.5V28" stroke="url(#lockGrad)" stroke-width="4.5" stroke-linecap="round" />
+        <!-- Thân ổ khóa bo tròn dễ thương -->
+        <rect x="14" y="27" width="37" height="28" rx="11" fill="url(#lockGrad)" fill-opacity="0.22" stroke="url(#lockGrad)" stroke-width="3.6" />
+        <!-- Lỗ khóa hình trái tim nhỏ -->
+        <path d="M32.5 46.8C32.5 46.8 25.5 42.3 25.5 37.8C25.5 35.4 27.3 33.8 29.5 33.8C30.9 33.8 31.9 34.5 32.5 35.5C33.1 34.5 34.1 33.8 35.5 33.8C37.7 33.8 39.5 35.4 39.5 37.8C39.5 42.3 32.5 46.8 32.5 46.8Z" fill="#fff5fa" />
+      </svg>
+    </button>
   </div>
 
-  <button id="hand-toggle-btn" type="button" aria-label="Bật hoặc tắt điều khiển bằng tay">
-    <span class="status-dot" aria-hidden="true"></span>
-    <span class="btn-label">Điều khiển bằng tay: Tắt</span>
-  </button>
+  <!-- Cảnh 3: Merry Christmas Bubble 3D Candy (SVG thủ công theo mẫu tham khảo) -->
+  <div id="merry-stage" class="stage-layer" aria-hidden="true">
+    <div class="merry-wrapper">
+      <svg id="merry-svg" viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Merry Christmas">
+        <defs>
+          <!-- Gradients kẹo ngọt 3D -->
+          <linearGradient id="candyPink" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffc9e6" />
+            <stop offset="35%" stop-color="#ff7fc1" />
+            <stop offset="85%" stop-color="#f2449b" />
+            <stop offset="100%" stop-color="#bf1d6f" />
+          </linearGradient>
 
-  <div id="hand-preview-box" aria-hidden="true">
-    <canvas id="hand-preview-canvas" width="368" height="284"></canvas>
-    <div id="hand-gesture-tag">Đưa bàn tay vào khung</div>
-  </div>
+          <linearGradient id="candyRed" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ff8a96" />
+            <stop offset="30%" stop-color="#ff2943" />
+            <stop offset="82%" stop-color="#d40b24" />
+            <stop offset="100%" stop-color="#8c0416" />
+          </linearGradient>
 
-  <div id="hand-cursor" aria-hidden="true">
-    <svg viewBox="0 0 52 52">
-      <circle class="ring-bg" cx="26" cy="26" r="20"></circle>
-      <circle class="ring-progress" id="cursor-ring-progress" cx="26" cy="26" r="20"></circle>
-    </svg>
-    <div class="cursor-core"></div>
-  </div>
+          <linearGradient id="candyWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="55%" stop-color="#fff2fb" />
+            <stop offset="100%" stop-color="#d8c3eb" />
+          </linearGradient>
 
-  <div id="letter-overlay" role="dialog" aria-modal="true" aria-hidden="true">
-    <canvas id="letter-sparkle-canvas"></canvas>
-    <div class="letter-stage">
-      <div class="letter-card">
-        <div class="letter-flap"></div>
-        <div class="wax-seal" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-        </div>
-        <div class="letter-inner">
-          <div class="letter-greeting">Gửi Thoa,</div>
-          <div class="letter-divider"></div>
-          <div class="letter-message" id="letter-message-text"></div>
-          <div class="letter-footer-sign" id="letter-footer-sign">Chúc Thoa một mùa Giáng Sinh thật dịu dàng</div>
-          <button id="close-letter-btn" type="button">Đóng thư</button>
-        </div>
-      </div>
+          <linearGradient id="candyLavender" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f3d4ff" />
+            <stop offset="40%" stop-color="#e879f9" />
+            <stop offset="85%" stop-color="#c026d3" />
+            <stop offset="100%" stop-color="#86198f" />
+          </linearGradient>
+
+          <linearGradient id="cookieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f7be88" />
+            <stop offset="60%" stop-color="#df8c51" />
+            <stop offset="100%" stop-color="#b45d28" />
+          </linearGradient>
+
+          <linearGradient id="treeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#86efac" />
+            <stop offset="50%" stop-color="#22c55e" />
+            <stop offset="100%" stop-color="#15803d" />
+          </linearGradient>
+
+          <linearGradient id="goldStar" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fef9c3" />
+            <stop offset="55%" stop-color="#fde047" />
+            <stop offset="100%" stop-color="#eab308" />
+          </linearGradient>
+
+          <linearGradient id="giftPink" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffd1e8" />
+            <stop offset="55%" stop-color="#ff6bb5" />
+            <stop offset="100%" stop-color="#db2777" />
+          </linearGradient>
+
+          <!-- Filter tạo khối nổi bóng kẹo 3D -->
+          <filter id="candyGloss" x="-20%" y="-20%" width="140%" height="145%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="blur" />
+            <feOffset in="blur" dx="0" dy="7" result="shadowOffset" />
+            <feFlood flood-color="#2b041c" flood-opacity="0.72" result="shadowColor" />
+            <feComposite in="shadowColor" in2="shadowOffset" operator="in" result="dropShadow" />
+
+            <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="specBlur" />
+            <feSpecularLighting in="specBlur" surfaceScale="5" specularConstant="0.85" specularExponent="22" lighting-color="#ffffff" result="specOut">
+              <fePointLight x="360" y="-120" z="260" />
+            </feSpecularLighting>
+            <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specClip" />
+
+            <feMerge>
+              <feMergeNode in="dropShadow" />
+              <feMergeNode in="SourceGraphic" />
+              <feMergeNode in="specClip" />
+            </feMerge>
+          </filter>
+
+          <filter id="softSparkleGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="4" result="g" />
+            <feMerge>
+              <feMergeNode in="g" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <!-- Clip path cho sọc kẹo gậy -->
+          <clipPath id="caneClip">
+            <path d="M126 364 L106 286 C100 264 114 246 134 248 C151 250 159 266 155 280 C152 288 140 288 139 278 C139 272 135 266 129 266 C122 266 120 274 123 284 L144 358 C147 368 129 374 126 364 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- ===== HÀNG 1: MERRY ===== -->
+        <g filter="url(#candyGloss)" class="bubble-row-top">
+          <!-- M (Hồng pastel) -->
+          <g transform="translate(212, 184) rotate(-6)">
+            <text class="bubble-letter" x="0" y="0" font-size="136" fill="url(#candyPink)" stroke="#ffabd8" stroke-width="5">M</text>
+            <path d="M-40 -76 C-34 -88 -22 -84 -20 -72" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" opacity="0.72" fill="none" />
+          </g>
+
+          <!-- e (Đỏ cherry) -->
+          <g transform="translate(316, 178) rotate(3)">
+            <text class="bubble-letter" x="0" y="0" font-size="126" fill="url(#candyRed)" stroke="#ff6b7c" stroke-width="4.5">e</text>
+            <path d="M-20 -58 C-10 -68 8 -68 18 -58" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.65" fill="none" />
+          </g>
+
+          <!-- r (Trắng kem) -->
+          <g transform="translate(392, 176) rotate(-3)">
+            <text class="bubble-letter" x="0" y="0" font-size="126" fill="url(#candyWhite)" stroke="#ffffff" stroke-width="4.5">r</text>
+            <path d="M-12 -58 C-4 -66 8 -66 16 -58" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.85" fill="none" />
+          </g>
+
+          <!-- r (Hồng pastel) -->
+          <g transform="translate(454, 174) rotate(4)">
+            <text class="bubble-letter" x="0" y="0" font-size="126" fill="url(#candyPink)" stroke="#ffabd8" stroke-width="4.5">r</text>
+            <path d="M-12 -58 C-4 -66 8 -66 16 -58" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.7" fill="none" />
+          </g>
+
+          <!-- y (Đỏ cherry) -->
+          <g transform="translate(526, 178) rotate(-4)">
+            <text class="bubble-letter" x="0" y="0" font-size="126" fill="url(#candyRed)" stroke="#ff6b7c" stroke-width="4.5">y</text>
+            <path d="M-24 -56 C-20 -64 -10 -64 -8 -54" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.65" fill="none" />
+          </g>
+        </g>
+
+        <!-- ===== MŨ NOEL ĐỘI LÊN CHỮ M ===== -->
+        <g filter="url(#candyGloss)" transform="translate(132, 62) rotate(-18)">
+          <!-- Thân mũ đỏ -->
+          <path d="M22 68 C22 18 76 -4 114 28 C126 38 134 52 138 66 Z" fill="url(#candyRed)" />
+          <path d="M40 34 C54 18 78 14 96 24" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.55" fill="none" />
+          <!-- Quả bông trắng bên trái -->
+          <circle cx="14" cy="70" r="17" fill="url(#candyWhite)" />
+          <circle cx="9" cy="64" r="5" fill="#ffffff" opacity="0.85" />
+          <!-- Viền lông trắng xốp -->
+          <g fill="url(#candyWhite)">
+            <circle cx="38" cy="68" r="14" />
+            <circle cx="58" cy="66" r="15" />
+            <circle cx="79" cy="65" r="15" />
+            <circle cx="100" cy="66" r="15" />
+            <circle cx="121" cy="68" r="14" />
+            <circle cx="136" cy="70" r="12" />
+          </g>
+        </g>
+
+        <!-- ===== BÁNH GỪNG ĐÁNG YÊU ===== -->
+        <g filter="url(#candyGloss)" transform="translate(612, 162) rotate(14)">
+          <!-- Tay & Chân -->
+          <rect x="-38" y="-12" width="76" height="20" rx="10" fill="url(#cookieGrad)" />
+          <rect x="-26" y="14" width="20" height="38" rx="10" transform="rotate(14 -16 32)" fill="url(#cookieGrad)" />
+          <rect x="6" y="14" width="20" height="38" rx="10" transform="rotate(-14 16 32)" fill="url(#cookieGrad)" />
+          <!-- Thân -->
+          <rect x="-20" y="-16" width="40" height="44" rx="16" fill="url(#cookieGrad)" />
+          <!-- Đầu -->
+          <circle cx="0" cy="-32" r="23" fill="url(#cookieGrad)" />
+          <!-- Mặt cười & Má hồng -->
+          <circle cx="-8" cy="-36" r="3" fill="#3a1608" />
+          <circle cx="8" cy="-36" r="3" fill="#3a1608" />
+          <circle cx="-9" cy="-37" r="1" fill="#ffffff" />
+          <circle cx="7" cy="-37" r="1" fill="#ffffff" />
+          <ellipse cx="-14" cy="-29" rx="4.5" ry="2.8" fill="#ff7aa8" opacity="0.7" />
+          <ellipse cx="14" cy="-29" rx="4.5" ry="2.8" fill="#ff7aa8" opacity="0.7" />
+          <path d="M-8 -27 Q0 -19 8 -27" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" />
+          <!-- Cúc áo kẹo -->
+          <circle cx="0" cy="-3" r="3.6" fill="#ff2943" />
+          <circle cx="0" cy="8" r="3.6" fill="#fff5fa" />
+          <circle cx="0" cy="19" r="3.6" fill="#ff7fc1" />
+        </g>
+
+        <!-- ===== CÂY THÔNG MINI BÊN PHẢI ===== -->
+        <g filter="url(#candyGloss)" transform="translate(706, 204) rotate(8)">
+          <!-- Thân gỗ -->
+          <rect x="-10" y="34" width="20" height="22" rx="5" fill="#9a4d22" />
+          <!-- 3 tầng lá bo tròn -->
+          <path d="M0 -56 C20 -36 38 -20 44 -8 C22 -2 -22 -2 -44 -8 C-38 -20 -20 -36 0 -56 Z" fill="url(#treeGrad)" />
+          <path d="M0 -34 C24 -12 46 6 52 18 C24 25 -24 25 -52 18 C-46 6 -24 -12 0 -34 Z" fill="url(#treeGrad)" />
+          <path d="M0 -10 C28 12 52 28 58 40 C26 48 -26 48 -58 40 C-52 28 -28 12 0 -10 Z" fill="url(#treeGrad)" />
+          <!-- Trái châu nhiều màu -->
+          <circle cx="-12" cy="-16" r="5" fill="#ff2943" />
+          <circle cx="14" cy="-12" r="4.8" fill="#fde047" />
+          <circle cx="-22" cy="10" r="5.2" fill="#ff8ad4" />
+          <circle cx="4" cy="12" r="5.5" fill="#ffffff" />
+          <circle cx="25" cy="10" r="5" fill="#ff2943" />
+          <circle cx="-30" cy="31" r="5.2" fill="#fde047" />
+          <circle cx="-4" cy="34" r="5" fill="#ff7fc1" />
+          <circle cx="22" cy="31" r="5.5" fill="#ffffff" />
+          <!-- Ngôi sao đỉnh cây -->
+          <polygon points="0,-78 5,-64 20,-64 8,-55 13,-41 0,-50 -13,-41 -8,-55 -20,-64 -5,-64" fill="url(#goldStar)" />
+        </g>
+
+        <!-- ===== KẸO GẬY & LÁ NHỰA RUỒI BÊN TRÁI ===== -->
+        <g filter="url(#candyGloss)">
+          <!-- Lá nhựa ruồi trên kẹo gậy -->
+          <g transform="translate(128, 224) rotate(-25)">
+            <path d="M0 0 C-12 -14 -28 -12 -32 0 C-20 8 -8 10 0 0 Z" fill="#22c55e" />
+            <path d="M0 0 C12 -14 28 -12 32 0 C20 8 8 10 0 0 Z" fill="#16a34a" />
+            <circle cx="0" cy="2" r="5.5" fill="#ff2943" />
+            <circle cx="-6" cy="-4" r="4.5" fill="#ff4d6d" />
+            <circle cx="6" cy="-4" r="4.5" fill="#e11d48" />
+          </g>
+          <!-- Kẹo gậy sọc đỏ trắng -->
+          <path d="M126 364 L106 286 C100 264 114 246 134 248 C151 250 159 266 155 280 C152 288 140 288 139 278 C139 272 135 266 129 266 C122 266 120 274 123 284 L144 358 C147 368 129 374 126 364 Z" fill="url(#candyWhite)" />
+          <g clip-path="url(#caneClip)" stroke="#ff223d" stroke-width="10">
+            <line x1="90" y1="262" x2="165" y2="242" />
+            <line x1="92" y1="286" x2="167" y2="266" />
+            <line x1="96" y1="310" x2="171" y2="290" />
+            <line x1="100" y1="334" x2="175" y2="314" />
+            <line x1="104" y1="358" x2="179" y2="338" />
+          </g>
+        </g>
+
+        <!-- ===== HÀNG 2: CHRISTMAS ===== -->
+        <g filter="url(#candyGloss)" class="bubble-row-bottom">
+          <!-- C (Trắng kem ánh tím) -->
+          <g transform="translate(214, 336) rotate(-5)">
+            <text class="bubble-letter" x="0" y="0" font-size="146" fill="url(#candyWhite)" stroke="#ffffff" stroke-width="5">C</text>
+            <path d="M-24 -86 C-4 -102 22 -96 34 -80" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.9" fill="none" />
+          </g>
+
+          <!-- h (Đỏ cherry) -->
+          <g transform="translate(306, 332) rotate(2)">
+            <text class="bubble-letter" x="0" y="0" font-size="122" fill="url(#candyRed)" stroke="#ff6b7c" stroke-width="4.5">h</text>
+          </g>
+
+          <!-- r (Trắng kem) -->
+          <g transform="translate(376, 330) rotate(-3)">
+            <text class="bubble-letter" x="0" y="0" font-size="120" fill="url(#candyWhite)" stroke="#ffffff" stroke-width="4.5">r</text>
+          </g>
+
+          <!-- i (Hồng pastel + dấu chấm hình trái tim trắng!) -->
+          <g transform="translate(422, 330) rotate(2)">
+            <rect x="-15" y="-62" width="30" height="66" rx="15" fill="url(#candyPink)" stroke="#ffabd8" stroke-width="4" />
+            <path d="M-5 -50 L-5 -20" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.65" />
+            <!-- Trái tim thay dấu chấm chữ i -->
+            <path d="M0 -72 C0 -72 -18 -84 -18 -96 C-18 -104 -11 -109 -5 -107 C-2 -106 0 -103 0 -100 C0 -103 2 -106 5 -107 C11 -109 18 -104 18 -96 C18 -84 0 -72 0 -72 Z" fill="url(#candyWhite)" stroke="#ffffff" stroke-width="2" />
+          </g>
+
+          <!-- s (Đỏ cherry) -->
+          <g transform="translate(476, 330) rotate(-3)">
+            <text class="bubble-letter" x="0" y="0" font-size="120" fill="url(#candyRed)" stroke="#ff6b7c" stroke-width="4.5">s</text>
+          </g>
+
+          <!-- t (Tím hồng kẹo) -->
+          <g transform="translate(534, 329) rotate(4)">
+            <text class="bubble-letter" x="0" y="0" font-size="122" fill="url(#candyLavender)" stroke="#f5b8ff" stroke-width="4.5">t</text>
+          </g>
+
+          <!-- m (Trắng kem) -->
+          <g transform="translate(612, 332) rotate(-2)">
+            <text class="bubble-letter" x="0" y="0" font-size="116" fill="url(#candyWhite)" stroke="#ffffff" stroke-width="4.5">m</text>
+          </g>
+
+          <!-- a (Đỏ cherry) -->
+          <g transform="translate(684, 336) rotate(4)">
+            <text class="bubble-letter" x="0" y="0" font-size="116" fill="url(#candyRed)" stroke="#ff6b7c" stroke-width="4.5">a</text>
+          </g>
+
+          <!-- s (Hồng pastel) -->
+          <g transform="translate(744, 342) rotate(-5)">
+            <text class="bubble-letter" x="0" y="0" font-size="114" fill="url(#candyPink)" stroke="#ffabd8" stroke-width="4.5">s</text>
+          </g>
+        </g>
+
+        <!-- Nhánh nhựa ruồi nhỏ phía trên chữ m-a -->
+        <g filter="url(#candyGloss)" transform="translate(658, 250) rotate(12)">
+          <path d="M0 0 C-10 -12 -24 -10 -26 2 C-14 8 -6 8 0 0 Z" fill="#22c55e" />
+          <path d="M0 0 C10 -12 24 -10 26 2 C14 8 6 8 0 0 Z" fill="#16a34a" />
+          <circle cx="0" cy="2" r="4.5" fill="#ff2943" />
+          <circle cx="6" cy="-3" r="3.8" fill="#ff5c7c" />
+        </g>
+
+        <!-- ===== HỘP QUÀ BÊN PHẢI ===== -->
+        <g filter="url(#candyGloss)" transform="translate(778, 286) rotate(-14)">
+          <!-- Hộp -->
+          <rect x="-28" y="-22" width="56" height="48" rx="9" fill="url(#giftPink)" />
+          <!-- Nắp -->
+          <rect x="-32" y="-28" width="64" height="15" rx="6" fill="#ff9ed2" />
+          <!-- Ruy băng trắng -->
+          <rect x="-7" y="-28" width="14" height="54" fill="#fff7fb" />
+          <rect x="-28" y="-4" width="56" height="10" fill="#fff7fb" opacity="0.9" />
+          <!-- Nơ hồng đậm -->
+          <path d="M0 -28 C-16 -46 -30 -36 -18 -24 C-12 -19 -4 -23 0 -28 Z" fill="#ff3b8d" />
+          <path d="M0 -28 C16 -46 30 -36 18 -24 C12 -19 4 -23 0 -28 Z" fill="#ff3b8d" />
+          <circle cx="0" cy="-27" r="5" fill="#ffd1e8" />
+        </g>
+
+        <!-- ===== CÁC NGÔI SAO LẤP LÁNH XUNG QUANH ===== -->
+        <g filter="url(#softSparkleGlow)" class="merry-sparkles">
+          <path class="twinkle t1" d="M312 68 L316 82 L330 86 L316 90 L312 104 L308 90 L294 86 L308 82 Z" fill="#ff9ed2" />
+          <path class="twinkle t2" d="M578 88 L581 97 L590 100 L581 103 L578 112 L575 103 L566 100 L575 97 Z" fill="#ffffff" />
+          <path class="twinkle t3" d="M758 188 L761 196 L769 199 L761 202 L758 210 L755 202 L747 199 L755 196 Z" fill="#ff5470" />
+          <path class="twinkle t4" d="M160 342 L163 351 L172 354 L163 357 L160 366 L157 357 L148 354 L157 351 Z" fill="#ffffff" />
+          <path class="twinkle t5" d="M294 374 L298 384 L308 388 L298 392 L294 402 L290 392 L280 388 L290 384 Z" fill="#ff4d6d" />
+          <path class="twinkle t6" d="M406 364 L410 375 L421 379 L410 383 L406 394 L402 383 L391 379 L402 375 Z" fill="#e9b5ff" />
+          <path class="twinkle t7" d="M590 376 L593 385 L602 388 L593 391 L590 400 L587 391 L578 388 L587 385 Z" fill="#ff9ed2" />
+          <path class="twinkle t8" d="M776 356 L779 364 L787 367 L779 370 L776 378 L773 370 L765 367 L773 364 Z" fill="#ff5470" />
+          <path class="twinkle t2" d="M108 186 L111 193 L118 196 L111 199 L108 206 L105 199 L98 196 L105 193 Z" fill="#ffb8dc" />
+        </g>
+      </svg>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
-
-  <script>
-    (() => {
-      'use strict';
-
-      const WISHES = [
-        'Mong rằng những ngày tháng phía trước của Thoa luôn ngập tràn niềm vui, nhẹ nhàng và dịu dàng như ánh đèn đêm Giáng Sinh.',
-        'Chúc Thoa luôn giữ được nụ cười thật tươi, sự đáng yêu rất riêng của mình và luôn thấy bình yên trong từng ngày trôi qua.',
-        'Mong mọi điều tốt đẹp nhất sẽ nhẹ nhàng tìm đến Thoa, từ những cơ hội lớn cho đến những niềm vui nho nhỏ mỗi sáng thức dậy.',
-        'Hy vọng mùa Giáng Sinh này sẽ mang đến cho Thoa thật nhiều kỷ niệm đẹp, ấm áp và đáng nhớ bên những người Thoa thương.',
-        'Chúc Thoa học tập thật tốt, bài nào cũng hiểu nhanh, kỳ thi nào cũng qua nhẹ tênh và luôn tự hào về chính sự cố gắng của mình.',
-        'Dù hôm nay có thế nào, mong ngày mai của Thoa vẫn luôn có ít nhất một điều nhỏ bé khiến Thoa mỉm cười và mong chờ.',
-        'Chúc Thoa luôn khỏe mạnh, ngủ đủ giấc, ăn thật ngon và không phải thức khuya chạy deadline trong sự hoảng loạn nữa nhé.',
-        'Mong rằng ở bất kỳ chặng đường nào Thoa bước qua, xung quanh cũng luôn có những người tử tế và chân thành đồng hành cùng Thoa.',
-        'Chúc Thoa luôn bình an, hạnh phúc và gặp được tất cả những điều xứng đáng với sự tốt bụng và ấm áp của Thoa.',
-        'Mùa đông có thể hơi lạnh một chút, nhưng mong trái tim Thoa lúc nào cũng đủ ấm áp, vui vẻ và không bao giờ cảm thấy cô đơn.',
-        'Chúc Thoa năm mới sắp tới đạt được thật nhiều mục tiêu đặt ra, nhưng vẫn nhớ dành thời gian nghỉ ngơi và nuông chiều bản thân một chút.',
-        'Nếu đôi lúc Thoa thấy mệt mỏi, mong Thoa luôn nhớ rằng mình không cần phải hoàn hảo đâu, chỉ cần Thoa vui và bình an là đủ rồi.',
-        'Chúc Thoa luôn gặp nhiều may mắn: đi đường gặp đèn xanh, ra ngoài trời đẹp, chọn món nào cũng ngon và mọi chuyện đều suôn sẻ.',
-        'Mong những ước muốn thầm kín mà Thoa gửi gắm trong đêm Giáng Sinh này sẽ dần trở thành hiện thực theo cách ngọt ngào nhất.',
-        'Chúc Thoa luôn giữ được sự tò mò hồn nhiên với thế giới, để mỗi ngày trôi qua đều là một ngày đáng sống và rực rỡ sắc màu.',
-        'Hy vọng Thoa sẽ luôn được yêu thương một cách thật dịu dàng, được lắng nghe thật kỹ và được là chính mình một cách thoải mái nhất.',
-        'Chúc Thoa học giỏi nhưng đừng áp lực quá nhé, thi thoảng cứ tự thưởng cho mình một ly trà sữa hoặc một buổi tối thật thảnh thơi.',
-        'Mong mùa Giáng Sinh này gói trọn tất cả bình an, niềm vui và ánh sáng ấm áp gửi đến Thoa — hôm nay, ngày mai và thật nhiều mùa đông sau nữa.'
-      ];
-
-      const HAND_CONNECTIONS = [
-        [0, 1], [1, 2], [2, 3], [3, 4],
-        [0, 5], [5, 6], [6, 7], [7, 8],
-        [5, 9], [9, 10], [10, 11], [11, 12],
-        [9, 13], [13, 14], [14, 15], [15, 16],
-        [13, 17], [17, 18], [18, 19], [19, 20],
-        [0, 17]
-      ];
-
-      const bgMusic = document.getElementById('bg-music');
-      const canvas = document.getElementById('scene-canvas');
-      const videoEl = document.getElementById('webcam-video');
-      const startOverlay = document.getElementById('start-overlay');
-      const startBtn = document.getElementById('start-btn');
-      const handToggleBtn = document.getElementById('hand-toggle-btn');
-      const handToggleLabel = handToggleBtn.querySelector('.btn-label');
-      const handPreviewBox = document.getElementById('hand-preview-box');
-      const handPreviewCanvas = document.getElementById('hand-preview-canvas');
-      const handPreviewCtx = handPreviewCanvas.getContext('2d');
-      const handGestureTag = document.getElementById('hand-gesture-tag');
-
-      const handCursor = document.getElementById('hand-cursor');
-      const cursorRingProgress = document.getElementById('cursor-ring-progress');
-
-      const letterOverlay = document.getElementById('letter-overlay');
-      const letterMessageEl = document.getElementById('letter-message-text');
-      const letterFooterSign = document.getElementById('letter-footer-sign');
-      const closeLetterBtn = document.getElementById('close-letter-btn');
-      const letterSparkleCanvas = document.getElementById('letter-sparkle-canvas');
-
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768;
-
-      const state = {
-        started: false,
-        musicStarted: false,
-        mode: 'TREE',
-        targetMorph: 0,
-        currentMorph: 0,
-        handEnabled: false,
-        handReady: false,
-        handStream: null,
-        handsInstance: null,
-        isProcessingFrame: false,
-
-        lastRawGesture: 'NONE',
-        gestureStableFrames: 0,
-        okHoverGift: null,
-        okHoldTime: 0,
-        handVisible: false,
-        smoothHandX: 0.5,
-        smoothHandY: 0.5,
-
-        giftAnim: {
-          phase: 'IDLE',
-          selectedGift: null,
-          timer: 0,
-          startPos: new THREE.Vector3(),
-          startRot: new THREE.Euler(),
-          targetPos: new THREE.Vector3(),
-          dimFactor: 0
-        }
-      };
-
-      let musicRetryBound = false;
-
-      function attachMusicRetry() {
-        if (musicRetryBound) return;
-        musicRetryBound = true;
-        const retry = () => {
-          if (state.musicStarted) {
-            document.removeEventListener('pointerdown', retry);
-            document.removeEventListener('keydown', retry);
-            document.removeEventListener('touchstart', retry);
-            return;
-          }
-          tryPlayMusic();
-        };
-        document.addEventListener('pointerdown', retry);
-        document.addEventListener('keydown', retry);
-        document.addEventListener('touchstart', retry);
-      }
-
-      function tryPlayMusic() {
-        if (state.musicStarted || !bgMusic) return;
-        bgMusic.muted = false;
-        bgMusic.volume = 0.58;
-
-        const playPromise = bgMusic.play();
-        if (playPromise !== undefined) {
-          playPromise.then(() => {
-            state.musicStarted = true;
-            console.log('Nhac dang phat. File:', bgMusic.currentSrc);
-          }).catch((err) => {
-            console.warn('Khong play duoc nhac:', err.name, err.message);
-            attachMusicRetry();
-          });
-        }
-      }
-
-      function startBackgroundMusic() {
-        if (state.musicStarted || !bgMusic) return;
-        if (bgMusic.readyState === 0) {
-          bgMusic.load();
-        }
-        tryPlayMusic();
-      }
-
-      bgMusic.addEventListener('error', () => {
-        console.error('Loi load nhac. Ma loi:', bgMusic.error ? bgMusic.error.code : 'khong ro');
-        console.error('Duong dan dang thu:', bgMusic.currentSrc || '(rong)');
-      });
-
-      const renderer = new THREE.WebGLRenderer({
-        canvas,
-        antialias: !isMobile,
-        alpha: true,
-        powerPreference: 'high-performance'
-      });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.65 : 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.06;
-      renderer.outputEncoding = THREE.sRGBEncoding;
-
-      const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x040a1a, 0.0115);
-
-      const camera = new THREE.PerspectiveCamera(
-        isMobile ? 54 : 46,
-        window.innerWidth / window.innerHeight,
-        0.1,
-        240
-      );
-      camera.position.set(0, 3.6, isMobile ? 25.5 : 21.5);
-
-      const controls = new THREE.OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.055;
-      controls.enablePan = false;
-      controls.minDistance = 9.5;
-      controls.maxDistance = 38;
-      controls.maxPolarAngle = Math.PI * 0.72;
-      controls.minPolarAngle = Math.PI * 0.2;
-      controls.target.set(0, 0.8, 0);
-
-      const ambientLight = new THREE.AmbientLight(0x7496d4, 0.62);
-      scene.add(ambientLight);
-
-      const keyLight = new THREE.DirectionalLight(0xffe9c2, 1.32);
-      keyLight.position.set(10, 18, 14);
-      scene.add(keyLight);
-
-      const rimLight = new THREE.DirectionalLight(0x45b3ff, 0.72);
-      rimLight.position.set(-14, 10, -12);
-      scene.add(rimLight);
-
-      const warmCenterLight = new THREE.PointLight(0xffcb74, 1.45, 42);
-      warmCenterLight.position.set(0, 3.5, 0);
-      scene.add(warmCenterLight);
-
-      const giftSpotLight = new THREE.PointLight(0xffb8d9, 0, 18);
-      scene.add(giftSpotLight);
-
-      function createStarfield() {
-        const count = isMobile ? 900 : 1600;
-        const positions = new Float32Array(count * 3);
-        const colors = new Float32Array(count * 3);
-        const sizes = new Float32Array(count);
-
-        const palette = [
-          new THREE.Color(0xffffff),
-          new THREE.Color(0xd2e6ff),
-          new THREE.Color(0xffe6ad),
-          new THREE.Color(0x9ee0ff)
-        ];
-
-        for (let i = 0; i < count; i++) {
-          const r = 45 + Math.random() * 85;
-          const theta = Math.random() * Math.PI * 2;
-          const phi = Math.acos(2 * Math.random() - 1);
-
-          positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-          positions[i * 3 + 1] = r * Math.cos(phi);
-          positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-
-          const c = palette[Math.floor(Math.random() * palette.length)];
-          colors[i * 3] = c.r;
-          colors[i * 3 + 1] = c.g;
-          colors[i * 3 + 2] = c.b;
-          sizes[i] = 0.7 + Math.random() * 1.9;
-        }
-
-        const geom = new THREE.BufferGeometry();
-        geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        geom.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
-        geom.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
-
-        const mat = new THREE.ShaderMaterial({
-          uniforms: {
-            uTime: { value: 0 },
-            uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) }
-          },
-          vertexShader: `
-            attribute vec3 aColor;
-            attribute float aSize;
-            varying vec3 vColor;
-            varying float vAlpha;
-            uniform float uTime;
-            uniform float uPixelRatio;
-            void main() {
-              vColor = aColor;
-              float twinkle = 0.55 + 0.45 * sin(uTime * 1.6 + position.x * 0.35 + position.y * 0.4);
-              vAlpha = twinkle;
-              vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-              gl_PointSize = clamp(aSize * uPixelRatio * (180.0 / -mvPos.z), 1.0, 6.0);
-              gl_Position = projectionMatrix * mvPos;
-            }
-          `,
-          fragmentShader: `
-            varying vec3 vColor;
-            varying float vAlpha;
-            void main() {
-              float d = length(gl_PointCoord - 0.5);
-              if (d > 0.5) discard;
-              float soft = smoothstep(0.5, 0.06, d);
-              gl_FragColor = vec4(vColor, soft * vAlpha * 0.8);
-            }
-          `,
-          transparent: true,
-          depthWrite: false,
-          blending: THREE.AdditiveBlending
-        });
-
-        const points = new THREE.Points(geom, mat);
-        scene.add(points);
-        return { points, mat };
-      }
-
-      function createSnowfall() {
-        const count = isMobile ? 700 : 1200;
-        const positions = new Float32Array(count * 3);
-        const speeds = new Float32Array(count);
-        const phases = new Float32Array(count);
-        const sizes = new Float32Array(count);
-
-        for (let i = 0; i < count; i++) {
-          positions[i * 3] = (Math.random() - 0.5) * 62;
-          positions[i * 3 + 1] = (Math.random() - 0.5) * 44;
-          positions[i * 3 + 2] = (Math.random() - 0.5) * 62;
-          speeds[i] = 0.55 + Math.random() * 1.25;
-          phases[i] = Math.random() * Math.PI * 2;
-          sizes[i] = 1.4 + Math.random() * 2.8;
-        }
-
-        const geom = new THREE.BufferGeometry();
-        geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        geom.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
-
-        const mat = new THREE.ShaderMaterial({
-          uniforms: {
-            uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) }
-          },
-          vertexShader: `
-            attribute float aSize;
-            uniform float uPixelRatio;
-            varying float vDepthAlpha;
-            void main() {
-              vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-              gl_PointSize = clamp(aSize * uPixelRatio * (120.0 / max(-mvPos.z, 1.0)), 1.2, 8.5);
-              vDepthAlpha = smoothstep(55.0, 12.0, -mvPos.z);
-              gl_Position = projectionMatrix * mvPos;
-            }
-          `,
-          fragmentShader: `
-            varying float vDepthAlpha;
-            void main() {
-              float d = length(gl_PointCoord - 0.5);
-              if (d > 0.5) discard;
-              float glow = pow(1.0 - d * 2.0, 1.7);
-              gl_FragColor = vec4(0.92, 0.96, 1.0, glow * 0.58 * vDepthAlpha);
-            }
-          `,
-          transparent: true,
-          depthWrite: false,
-          blending: THREE.AdditiveBlending
-        });
-
-        const snowPoints = new THREE.Points(geom, mat);
-        scene.add(snowPoints);
-
-        return {
-          update(dt, elapsed) {
-            const arr = geom.attributes.position.array;
-            for (let i = 0; i < count; i++) {
-              const i3 = i * 3;
-              arr[i3 + 1] -= speeds[i] * dt;
-              arr[i3] += Math.sin(elapsed * 0.65 + phases[i]) * dt * 0.35;
-              arr[i3 + 2] += Math.cos(elapsed * 0.5 + phases[i]) * dt * 0.25;
-              if (arr[i3 + 1] < -20) {
-                arr[i3 + 1] = 22;
-                arr[i3] = (Math.random() - 0.5) * 62;
-                arr[i3 + 2] = (Math.random() - 0.5) * 62;
-              }
-            }
-            geom.attributes.position.needsUpdate = true;
-          }
-        };
-      }
-
-      const starfield = createStarfield();
-      const snowfall = createSnowfall();
-
-      const treeGroup = new THREE.Group();
-      scene.add(treeGroup);
-
-      function createParticleTree() {
-        const count = isMobile ? 9500 : 14500;
-        const treePos = new Float32Array(count * 3);
-        const explodePos = new Float32Array(count * 3);
-        const colors = new Float32Array(count * 3);
-        const sizes = new Float32Array(count);
-        const phases = new Float32Array(count);
-        const spiralIds = new Float32Array(count);
-
-        const cChampagne = new THREE.Color('#f5a623');
-        const cGoldDeep  = new THREE.Color('#e0860b');
-        const cSilver    = new THREE.Color('#c8deff');
-        const cEmerald   = new THREE.Color('#009e68');
-        const cEmeraldDk = new THREE.Color('#007a52');
-        const cRuby      = new THREE.Color('#e1123a');
-        const cCyan      = new THREE.Color('#00a8e8');
-
-        const treeHeight = 13.6;
-        const baseY = -5.6;
-        const maxRadius = 5.3;
-
-        for (let i = 0; i < count; i++) {
-          const i3 = i * 3;
-          const rand = Math.random();
-
-          let tx, ty, tz, col, sz;
-
-          if (rand < 0.16) {
-            const hNorm = Math.pow(Math.random(), 0.92);
-            const turns = 6.5;
-            const angle = hNorm * Math.PI * 2 * turns + (Math.random() - 0.5) * 0.24;
-            const tierRipple = 1 + 0.12 * Math.sin(hNorm * Math.PI * 12);
-            const r = (1 - hNorm) * maxRadius * 1.03 * tierRipple + (Math.random() - 0.5) * 0.16;
-
-            tx = Math.cos(angle) * r;
-            ty = baseY + hNorm * treeHeight;
-            tz = Math.sin(angle) * r;
-
-            col = Math.random() < 0.78 ? cChampagne : cSilver;
-            sz = 2.6 + Math.random() * 2.7;
-          } else if (rand < 0.26) {
-            const hNorm = 0.06 + Math.random() * 0.86;
-            const angle = Math.random() * Math.PI * 2;
-            const tierWave = 0.85 + 0.22 * Math.pow(Math.sin(hNorm * Math.PI * 9), 2);
-            const r = (1 - hNorm) * maxRadius * tierWave * (0.86 + Math.random() * 0.18);
-
-            tx = Math.cos(angle) * r;
-            ty = baseY + hNorm * treeHeight;
-            tz = Math.sin(angle) * r;
-
-            const pick = Math.random();
-            if (pick < 0.45) col = cRuby;
-            else if (pick < 0.76) col = cChampagne;
-            else col = cCyan;
-            sz = 3.5 + Math.random() * 3.0;
-          } else if (rand < 0.30) {
-            const hNorm = Math.random() * 0.15;
-            const angle = Math.random() * Math.PI * 2;
-            const r = 0.35 + Math.random() * 0.55;
-            tx = Math.cos(angle) * r;
-            ty = baseY - 1.0 + hNorm * 3.2;
-            tz = Math.sin(angle) * r;
-            col = cGoldDeep;
-            sz = 2.1 + Math.random() * 1.6;
-          } else {
-            const hNorm = Math.pow(Math.random(), 0.86);
-            const tiers = 10.0;
-            const tierFrac = (hNorm * tiers) % 1;
-            const branchFlare = 0.68 + 0.36 * (1.0 - tierFrac);
-            const radialFill = Math.pow(Math.random(), 0.42);
-            const r = (1 - hNorm) * maxRadius * branchFlare * radialFill;
-            const angle = Math.random() * Math.PI * 2;
-
-            tx = Math.cos(angle) * r;
-            ty = baseY + hNorm * treeHeight + (Math.random() - 0.5) * 0.22;
-            tz = Math.sin(angle) * r;
-
-            const colorRoll = Math.random();
-            if (colorRoll < 0.34) col = cEmerald;
-            else if (colorRoll < 0.56) col = cEmeraldDk;
-            else if (colorRoll < 0.72) col = cChampagne;
-            else if (colorRoll < 0.82) col = cSilver;
-            else if (colorRoll < 0.91) col = cCyan;
-            else col = cRuby;
-
-            sz = 1.7 + Math.random() * 2.4;
-          }
-
-          treePos[i3] = tx;
-          treePos[i3 + 1] = ty;
-          treePos[i3 + 2] = tz;
-
-          const galaxyBand = Math.random();
-          let ex, ey, ez;
-          if (galaxyBand < 0.52) {
-            const arm = Math.floor(Math.random() * 4);
-            const t = Math.random();
-            const radius = 6.5 + t * 23.0;
-            const swirlAngle = arm * (Math.PI * 0.5) + t * 4.8 + (Math.random() - 0.5) * 0.65;
-            const bandTilt = Math.sin(swirlAngle * 1.3 + arm) * (3.5 + t * 5.2);
-            ex = Math.cos(swirlAngle) * radius;
-            ey = bandTilt + (Math.random() - 0.5) * 4.2;
-            ez = Math.sin(swirlAngle) * radius;
-          } else {
-            const radius = 11.0 + Math.random() * 24.0;
-            const u = Math.random();
-            const v = Math.random();
-            const theta = u * 2.0 * Math.PI;
-            const phi = Math.acos(2.0 * v - 1.0);
-            ex = radius * Math.sin(phi) * Math.cos(theta);
-            ey = radius * Math.cos(phi) * 0.78;
-            ez = radius * Math.sin(phi) * Math.sin(theta);
-          }
-
-          explodePos[i3] = ex;
-          explodePos[i3 + 1] = ey;
-          explodePos[i3 + 2] = ez;
-
-          const bright = 0.88 + Math.random() * 0.22;
-          colors[i3] = Math.min(1, col.r * bright);
-          colors[i3 + 1] = Math.min(1, col.g * bright);
-          colors[i3 + 2] = Math.min(1, col.b * bright);
-
-          sizes[i] = sz;
-          phases[i] = Math.random() * Math.PI * 2;
-          spiralIds[i] = (Math.random() - 0.5) * 2.0;
-        }
-
-        const geom = new THREE.BufferGeometry();
-        geom.setAttribute('position', new THREE.BufferAttribute(treePos, 3));
-        geom.setAttribute('aExplodePos', new THREE.BufferAttribute(explodePos, 3));
-        geom.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
-        geom.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
-        geom.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
-        geom.setAttribute('aSpiral', new THREE.BufferAttribute(spiralIds, 1));
-
-        const mat = new THREE.ShaderMaterial({
-          uniforms: {
-            uTime: { value: 0 },
-            uMorph: { value: 0 },
-            uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) }
-          },
-          vertexShader: `
-            attribute vec3 aExplodePos;
-            attribute vec3 aColor;
-            attribute float aSize;
-            attribute float aPhase;
-            attribute float aSpiral;
-
-            uniform float uTime;
-            uniform float uMorph;
-            uniform float uPixelRatio;
-
-            varying vec3 vColor;
-            varying float vAlpha;
-
-            mat2 rot2d(float a) {
-              float s = sin(a);
-              float c = cos(a);
-              return mat2(c, -s, s, c);
-            }
-
-            void main() {
-              vColor = aColor;
-
-              float m = smoothstep(0.0, 1.0, uMorph);
-              float burstCurve = sin(m * 3.14159265);
-
-              vec3 basePos = position;
-              basePos.x += sin(uTime * 1.2 + aPhase) * 0.045 * (1.0 - m);
-              basePos.y += cos(uTime * 1.1 + aPhase * 1.3) * 0.045 * (1.0 - m);
-
-              vec3 targetPos = aExplodePos;
-              float orbitSpeed = (0.09 + 0.05 * aSpiral) * uTime;
-              targetPos.xz = rot2d(orbitSpeed) * targetPos.xz;
-              targetPos.y += sin(uTime * 0.55 + aPhase) * 0.65;
-
-              vec3 pos = mix(basePos, targetPos, m);
-
-              float twistAngle = burstCurve * (1.85 + aSpiral * 1.1);
-              pos.xz = rot2d(twistAngle) * pos.xz;
-              pos.y += burstCurve * aSpiral * 1.65;
-
-              vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-              float twinkle = 0.64 + 0.36 * sin(uTime * (2.2 + abs(aSpiral) * 1.4) + aPhase);
-              vAlpha = twinkle * (0.86 - 0.10 * m);
-
-              float sizeScale = aSize * (1.0 + 0.30 * burstCurve) * uPixelRatio;
-              gl_PointSize = clamp(sizeScale * (126.0 / max(-mvPosition.z, 1.5)), 1.6, 21.0);
-              gl_Position = projectionMatrix * mvPosition;
-            }
-          `,
-          fragmentShader: `
-            varying vec3 vColor;
-            varying float vAlpha;
-
-            void main() {
-              float d = length(gl_PointCoord - 0.5);
-              if (d > 0.5) discard;
-
-              float core = smoothstep(0.20, 0.0, d);
-              float halo = pow(1.0 - d * 2.0, 1.85);
-              vec3 richColor = pow(vColor, vec3(1.12)) * 1.08;
-              vec3 finalColor = mix(richColor, vec3(1.0, 0.97, 0.88), core * 0.28);
-              float alpha = (halo * 0.70 + core * 0.44) * vAlpha;
-
-              gl_FragColor = vec4(finalColor, clamp(alpha, 0.0, 1.0));
-            }
-          `,
-          transparent: true,
-          depthWrite: false,
-          blending: THREE.AdditiveBlending
-        });
-
-        const points = new THREE.Points(geom, mat);
-        treeGroup.add(points);
-        return { points, mat };
-      }
-
-      function createGlowTexture(innerHex, outerHex) {
-        const c = document.createElement('canvas');
-        c.width = 128;
-        c.height = 128;
-        const ctx = c.getContext('2d');
-        const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 64);
-        g.addColorStop(0, innerHex);
-        g.addColorStop(0.28, outerHex);
-        g.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, 128, 128);
-        return new THREE.CanvasTexture(c);
-      }
-
-      const goldGlowTex = createGlowTexture('rgba(255,244,196,1)', 'rgba(245,180,55,0.62)');
-      const softRoseGlowTex = createGlowTexture('rgba(255,235,245,0.92)', 'rgba(235,120,175,0.45)');
-
-      function createTopStar() {
-        const starGroup = new THREE.Group();
-        starGroup.position.set(0, 8.35, 0);
-
-        const shape = new THREE.Shape();
-        const spikes = 5;
-        const outerR = 0.84;
-        const innerR = 0.35;
-        for (let i = 0; i < spikes * 2; i++) {
-          const r = i % 2 === 0 ? outerR : innerR;
-          const a = (i * Math.PI) / spikes - Math.PI / 2;
-          const x = Math.cos(a) * r;
-          const y = Math.sin(a) * r;
-          if (i === 0) shape.moveTo(x, y);
-          else shape.lineTo(x, y);
-        }
-        shape.closePath();
-
-        const starGeo = new THREE.ExtrudeGeometry(shape, {
-          depth: 0.22,
-          bevelEnabled: true,
-          bevelThickness: 0.08,
-          bevelSize: 0.06,
-          bevelSegments: 2
-        });
-        starGeo.center();
-
-        const starMat = new THREE.MeshStandardMaterial({
-          color: 0xffc947,
-          emissive: 0xffa617,
-          emissiveIntensity: 1.75,
-          metalness: 0.68,
-          roughness: 0.18
-        });
-        const starMesh = new THREE.Mesh(starGeo, starMat);
-        starGroup.add(starMesh);
-
-        const haloMat = new THREE.SpriteMaterial({
-          map: goldGlowTex,
-          color: 0xffcb5c,
-          transparent: true,
-          opacity: 0.92,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false
-        });
-        const halo = new THREE.Sprite(haloMat);
-        halo.scale.set(4.6, 4.6, 1);
-        starGroup.add(halo);
-
-        const starLight = new THREE.PointLight(0xffbe42, 2.2, 18);
-        starGroup.add(starLight);
-
-        treeGroup.add(starGroup);
-        return { starGroup, starMesh, halo, starLight };
-      }
-
-      const particleTree = createParticleTree();
-      const topStar = createTopStar();
-
-      const universeGroup = new THREE.Group();
-      scene.add(universeGroup);
-
-      function createPineLeaves() {
-        const leafGroup = new THREE.Group();
-        const leafCount = isMobile ? 34 : 52;
-        const leaves = [];
-
-        const needleGeo = new THREE.ConeGeometry(0.055, 0.62, 5);
-        const pineColors = [0x096645, 0x0b7d55, 0x064d34, 0x108f62];
-
-        for (let i = 0; i < leafCount; i++) {
-          const sprig = new THREE.Group();
-          const mat = new THREE.MeshStandardMaterial({
-            color: pineColors[i % pineColors.length],
-            emissive: 0x032016,
-            emissiveIntensity: 0.35,
-            roughness: 0.52,
-            metalness: 0.14
-          });
-
-          for (let n = 0; n < 5; n++) {
-            const needle = new THREE.Mesh(needleGeo, mat);
-            const spread = (n - 2) * 0.38;
-            needle.rotation.z = spread;
-            needle.rotation.x = (n % 2 === 0 ? 1 : -1) * 0.25;
-            needle.position.set(Math.sin(spread) * 0.14, 0.14, 0);
-            sprig.add(needle);
-          }
-
-          const radius = 6.2 + Math.random() * 8.8;
-          const angle = Math.random() * Math.PI * 2;
-          const yOffset = (Math.random() - 0.5) * 4.8;
-          const speed = 0.08 + Math.random() * 0.12;
-          const scale = 0.65 + Math.random() * 0.75;
-
-          sprig.userData = {
-            radius,
-            angle,
-            yOffset,
-            speed,
-            baseScale: scale,
-            bobPhase: Math.random() * Math.PI * 2,
-            spinX: (Math.random() - 0.5) * 0.8,
-            spinY: (Math.random() - 0.5) * 0.9
-          };
-          sprig.scale.setScalar(0.001);
-          leafGroup.add(sprig);
-          leaves.push(sprig);
-        }
-
-        universeGroup.add(leafGroup);
-        return leaves;
-      }
-
-      const giftThemes = [
-        { box: 0x9b0d2c, ribbon: 0xf4be49, glow: 0xff6b8b },
-        { box: 0x055e45, ribbon: 0xf7cf6b, glow: 0x2dd4a8 },
-        { box: 0x112a63, ribbon: 0xdce8ff, glow: 0x5ca8ff },
-        { box: 0xb02359, ribbon: 0xffeef5, glow: 0xff7eb3 },
-        { box: 0xab6c0c, ribbon: 0x8f0d26, glow: 0xffc65c },
-        { box: 0x5d1448, ribbon: 0xf5c369, glow: 0xe070ba },
-        { box: 0x8a0f25, ribbon: 0xf5f7fb, glow: 0xff758f },
-        { box: 0x0a4a36, ribbon: 0xf0b840, glow: 0x4ad9a6 },
-        { box: 0x941b4e, ribbon: 0xffdce9, glow: 0xff85b8 }
-      ];
-
-      function createSingleGiftBox(index) {
-        const theme = giftThemes[index % giftThemes.length];
-        const giftRoot = new THREE.Group();
-
-        const w = 1.12 + (index % 3) * 0.14;
-        const h = 1.02 + ((index + 1) % 3) * 0.13;
-        const d = 1.12 + ((index + 2) % 3) * 0.12;
-
-        const boxMat = new THREE.MeshStandardMaterial({
-          color: theme.box,
-          emissive: theme.box,
-          emissiveIntensity: 0.18,
-          roughness: 0.34,
-          metalness: 0.24
-        });
-
-        const ribbonMat = new THREE.MeshStandardMaterial({
-          color: theme.ribbon,
-          emissive: theme.ribbon,
-          emissiveIntensity: 0.24,
-          roughness: 0.2,
-          metalness: 0.62
-        });
-
-        const bodyGroup = new THREE.Group();
-        const bodyMesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), boxMat);
-        bodyGroup.add(bodyMesh);
-
-        const ribbonThick = 0.036;
-        const ribbonW = Math.min(w, d) * 0.175;
-        const bodyRibbonX = new THREE.Mesh(
-          new THREE.BoxGeometry(w + ribbonThick, h + 0.01, ribbonW),
-          ribbonMat
-        );
-        const bodyRibbonZ = new THREE.Mesh(
-          new THREE.BoxGeometry(ribbonW, h + 0.01, d + ribbonThick),
-          ribbonMat
-        );
-        bodyGroup.add(bodyRibbonX, bodyRibbonZ);
-        giftRoot.add(bodyGroup);
-
-        const lidGroup = new THREE.Group();
-        const lidH = h * 0.24;
-        lidGroup.position.set(0, h * 0.5 + lidH * 0.32, 0);
-
-        const lidMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(w + 0.1, lidH, d + 0.1),
-          boxMat
-        );
-        lidGroup.add(lidMesh);
-
-        const lidRibbonX = new THREE.Mesh(
-          new THREE.BoxGeometry(w + 0.13, lidH + 0.025, ribbonW),
-          ribbonMat
-        );
-        const lidRibbonZ = new THREE.Mesh(
-          new THREE.BoxGeometry(ribbonW, lidH + 0.025, d + 0.13),
-          ribbonMat
-        );
-        lidGroup.add(lidRibbonX, lidRibbonZ);
-        giftRoot.add(lidGroup);
-
-        const bowGroup = new THREE.Group();
-        bowGroup.position.set(0, h * 0.5 + lidH * 0.88, 0);
-
-        const loopGeo = new THREE.TorusGeometry(0.21, 0.056, 10, 20);
-        for (let k = 0; k < 4; k++) {
-          const loop = new THREE.Mesh(loopGeo, ribbonMat);
-          const ang = (k * Math.PI) / 2 + Math.PI / 4;
-          loop.rotation.y = ang;
-          loop.rotation.x = 0.55;
-          loop.position.set(Math.cos(ang) * 0.16, 0.08, Math.sin(ang) * 0.16);
-          bowGroup.add(loop);
-        }
-        const knot = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 12), ribbonMat);
-        knot.position.y = 0.06;
-        bowGroup.add(knot);
-        giftRoot.add(bowGroup);
-
-        const glowSpriteMat = new THREE.SpriteMaterial({
-          map: softRoseGlowTex,
-          color: theme.glow,
-          transparent: true,
-          opacity: 0.38,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false
-        });
-        const glowSprite = new THREE.Sprite(glowSpriteMat);
-        glowSprite.scale.set(w * 2.55, h * 2.55, 1);
-        giftRoot.add(glowSprite);
-
-        const hitGeo = new THREE.SphereGeometry(Math.max(w, h, d) * 0.92, 10, 10);
-        const hitMat = new THREE.MeshBasicMaterial({ visible: false });
-        const hitMesh = new THREE.Mesh(hitGeo, hitMat);
-        hitMesh.userData.giftRoot = giftRoot;
-        giftRoot.add(hitMesh);
-
-        const total = WISHES.length;
-        const baseAngle = (index / total) * Math.PI * 2;
-        const ringRadius = (index % 2 === 0 ? 8.6 : 11.4) + (Math.random() - 0.5) * 0.9;
-        const orbitHeight = (Math.sin(index * 1.7) * 1.45) + (index % 3 - 1) * 0.45;
-        const orbitSpeed = 0.13 + (index % 5) * 0.018 + Math.random() * 0.018;
-
-        giftRoot.userData = {
-          wishIndex: index,
-          wishText: WISHES[index],
-          openedCount: 0,
-          orbitAngle: baseAngle,
-          orbitRadius: ringRadius,
-          orbitHeight,
-          orbitSpeed,
-          bobPhase: Math.random() * Math.PI * 2,
-          bobAmp: 0.22 + Math.random() * 0.24,
-          selfSpinY: 0.32 + Math.random() * 0.35,
-          tiltZ: (Math.random() - 0.5) * 0.18,
-          bodyGroup,
-          lidGroup,
-          bowGroup,
-          bodyRibbonX,
-          bodyRibbonZ,
-          boxMat,
-          ribbonMat,
-          glowSpriteMat,
-          hitMesh,
-          origLidY: lidGroup.position.y,
-          origBowY: bowGroup.position.y,
-          baseBoxEmissive: 0.18,
-          baseRibbonEmissive: 0.24
-        };
-
-        giftRoot.scale.setScalar(0.001);
-        universeGroup.add(giftRoot);
-        return giftRoot;
-      }
-
-      const pineLeaves = createPineLeaves();
-      const giftBoxes = [];
-      const giftHitMeshes = [];
-      for (let i = 0; i < WISHES.length; i++) {
-        const g = createSingleGiftBox(i);
-        giftBoxes.push(g);
-        giftHitMeshes.push(g.userData.hitMesh);
-      }
-
-      function createGiftBurstSystem() {
-        const count = 340;
-        const positions = new Float32Array(count * 3);
-        const velocities = new Float32Array(count * 3);
-        const colors = new Float32Array(count * 3);
-        const sizes = new Float32Array(count);
-
-        const palette = [
-          new THREE.Color('#ff85b8'),
-          new THREE.Color('#ff5c9e'),
-          new THREE.Color('#ffffff'),
-          new THREE.Color('#ffd166'),
-          new THREE.Color('#ffb3d1')
-        ];
-
-        for (let i = 0; i < count; i++) {
-          const c = palette[i % palette.length];
-          colors[i * 3] = c.r;
-          colors[i * 3 + 1] = c.g;
-          colors[i * 3 + 2] = c.b;
-          sizes[i] = 2.6 + Math.random() * 4.2;
-        }
-
-        const geom = new THREE.BufferGeometry();
-        geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        geom.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
-        geom.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
-
-        const mat = new THREE.ShaderMaterial({
-          uniforms: {
-            uAlpha: { value: 0 },
-            uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) }
-          },
-          vertexShader: `
-            attribute vec3 aColor;
-            attribute float aSize;
-            uniform float uPixelRatio;
-            varying vec3 vColor;
-            void main() {
-              vColor = aColor;
-              vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-              gl_PointSize = clamp(aSize * uPixelRatio * (130.0 / max(-mvPos.z, 1.0)), 2.0, 26.0);
-              gl_Position = projectionMatrix * mvPos;
-            }
-          `,
-          fragmentShader: `
-            uniform float uAlpha;
-            varying vec3 vColor;
-            void main() {
-              float d = length(gl_PointCoord - 0.5);
-              if (d > 0.5) discard;
-              float glow = pow(1.0 - d * 2.0, 1.9);
-              gl_FragColor = vec4(vColor, glow * uAlpha);
-            }
-          `,
-          transparent: true,
-          depthWrite: false,
-          blending: THREE.AdditiveBlending
-        });
-
-        const points = new THREE.Points(geom, mat);
-        points.visible = false;
-        scene.add(points);
-
-        let life = 0;
-        let active = false;
-
-        return {
-          trigger(originVec) {
-            const posArr = geom.attributes.position.array;
-            for (let i = 0; i < count; i++) {
-              const i3 = i * 3;
-              posArr[i3] = originVec.x + (Math.random() - 0.5) * 0.4;
-              posArr[i3 + 1] = originVec.y + (Math.random() - 0.5) * 0.4;
-              posArr[i3 + 2] = originVec.z + (Math.random() - 0.5) * 0.4;
-
-              const speed = 2.6 + Math.random() * 6.8;
-              const theta = Math.random() * Math.PI * 2;
-              const phi = Math.acos(2 * Math.random() - 1);
-              velocities[i3] = Math.sin(phi) * Math.cos(theta) * speed;
-              velocities[i3 + 1] = Math.cos(phi) * speed + 1.1;
-              velocities[i3 + 2] = Math.sin(phi) * Math.sin(theta) * speed;
-            }
-            geom.attributes.position.needsUpdate = true;
-            life = 0;
-            active = true;
-            points.visible = true;
-            mat.uniforms.uAlpha.value = 1;
-          },
-          update(dt) {
-            if (!active) return;
-            life += dt;
-            const posArr = geom.attributes.position.array;
-            const drag = Math.pow(0.24, dt);
-            for (let i = 0; i < count; i++) {
-              const i3 = i * 3;
-              velocities[i3] *= drag;
-              velocities[i3 + 1] = velocities[i3 + 1] * drag - 1.35 * dt;
-              velocities[i3 + 2] *= drag;
-
-              posArr[i3] += velocities[i3] * dt;
-              posArr[i3 + 1] += velocities[i3 + 1] * dt;
-              posArr[i3 + 2] += velocities[i3 + 2] * dt;
-            }
-            geom.attributes.position.needsUpdate = true;
-            const fade = Math.max(0, 1 - life / 1.55);
-            mat.uniforms.uAlpha.value = fade * fade;
-            if (life >= 1.55) {
-              active = false;
-              points.visible = false;
-            }
-          }
-        };
-      }
-
-      const giftBurst = createGiftBurstSystem();
-
-      const letterSparkles = (() => {
-        const ctx = letterSparkleCanvas.getContext('2d');
-        let items = [];
-        let running = false;
-        let rafId = null;
-
-        function resize() {
-          letterSparkleCanvas.width = window.innerWidth;
-          letterSparkleCanvas.height = window.innerHeight;
-        }
-
-        function initItems() {
-          items = [];
-          const count = isMobile ? 38 : 64;
-          for (let i = 0; i < count; i++) {
-            items.push({
-              x: Math.random() * window.innerWidth,
-              y: Math.random() * window.innerHeight,
-              r: 1.2 + Math.random() * 2.6,
-              vy: 0.28 + Math.random() * 0.65,
-              vx: (Math.random() - 0.5) * 0.35,
-              phase: Math.random() * Math.PI * 2,
-              isStar: Math.random() < 0.42
-            });
-          }
-        }
-
-        function drawStar(x, y, radius, alpha) {
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.fillStyle = `rgba(255, 240, 248, ${alpha})`;
-          ctx.beginPath();
-          for (let i = 0; i < 4; i++) {
-            const ang = (i * Math.PI) / 2;
-            ctx.lineTo(Math.cos(ang) * radius * 2.2, Math.sin(ang) * radius * 2.2);
-            ctx.lineTo(Math.cos(ang + Math.PI / 4) * radius * 0.55, Math.sin(ang + Math.PI / 4) * radius * 0.55);
-          }
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
-        }
-
-        function tick(now) {
-          if (!running) return;
-          ctx.clearRect(0, 0, letterSparkleCanvas.width, letterSparkleCanvas.height);
-          const t = now * 0.002;
-          for (const p of items) {
-            p.y += p.vy;
-            p.x += p.vx + Math.sin(t + p.phase) * 0.25;
-            if (p.y > letterSparkleCanvas.height + 10) {
-              p.y = -10;
-              p.x = Math.random() * letterSparkleCanvas.width;
-            }
-            const alpha = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.8 + p.phase));
-            if (p.isStar) {
-              drawStar(p.x, p.y, p.r, alpha);
-            } else {
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-              ctx.fillStyle = `rgba(255, 224, 238, ${alpha})`;
-              ctx.fill();
-            }
-          }
-          rafId = requestAnimationFrame(tick);
-        }
-
-        resize();
-        window.addEventListener('resize', resize);
-
-        return {
-          start() {
-            resize();
-            initItems();
-            running = true;
-            cancelAnimationFrame(rafId);
-            rafId = requestAnimationFrame(tick);
-          },
-          stop() {
-            running = false;
-            cancelAnimationFrame(rafId);
-            ctx.clearRect(0, 0, letterSparkleCanvas.width, letterSparkleCanvas.height);
-          }
-        };
-      })();
-
-      let typewriterTimer = null;
-
-      function openLetterModal(wishText) {
-        clearInterval(typewriterTimer);
-        letterMessageEl.innerHTML = '';
-        letterFooterSign.classList.remove('show');
-        letterOverlay.classList.add('open');
-        letterOverlay.setAttribute('aria-hidden', 'false');
-        letterSparkles.start();
-
-        let charIdx = 0;
-        const chars = Array.from(wishText);
-
-        typewriterTimer = setInterval(() => {
-          charIdx++;
-          const current = chars.slice(0, charIdx).join('');
-          if (charIdx < chars.length) {
-            letterMessageEl.innerHTML = `${current}<span class="cursor-blink"></span>`;
-          } else {
-            letterMessageEl.textContent = wishText;
-            clearInterval(typewriterTimer);
-            letterFooterSign.classList.add('show');
-          }
-        }, 28);
-      }
-
-      function resetGiftParts(gift) {
-        const d = gift.userData;
-        d.bodyGroup.visible = true;
-        d.lidGroup.visible = true;
-        d.bowGroup.visible = true;
-
-        d.lidGroup.position.set(0, d.origLidY, 0);
-        d.lidGroup.rotation.set(0, 0, 0);
-
-        d.bowGroup.position.set(0, d.origBowY, 0);
-        d.bowGroup.rotation.set(0, 0, 0);
-        d.bowGroup.scale.setScalar(1);
-
-        d.bodyRibbonX.scale.set(1, 1, 1);
-        d.bodyRibbonZ.scale.set(1, 1, 1);
-
-        d.boxMat.transparent = false;
-        d.boxMat.opacity = 1;
-        d.ribbonMat.transparent = false;
-        d.ribbonMat.opacity = 1;
-        d.glowSpriteMat.opacity = 0.38;
-        gift.visible = true;
-      }
-
-      function startGiftOpening(gift) {
-        if (!gift || state.giftAnim.phase !== 'IDLE' || state.currentMorph < 0.7) return;
-
-        const anim = state.giftAnim;
-        anim.phase = 'FLY_IN';
-        anim.selectedGift = gift;
-        anim.timer = 0;
-        anim.startPos.copy(gift.position);
-        anim.startRot.copy(gift.rotation);
-
-        const forward = new THREE.Vector3();
-        camera.getWorldDirection(forward);
-        const distFromCamera = isMobile ? 7.8 : 6.8;
-        anim.targetPos.copy(camera.position).addScaledVector(forward, distFromCamera);
-
-        controls.enabled = false;
-        state.okHoldTime = 0;
-        state.okHoverGift = null;
-        updateCursorRing(0);
-      }
-
-      function closeLetterAndReturn() {
-        if (state.giftAnim.phase !== 'CARD_OPEN') return;
-
-        clearInterval(typewriterTimer);
-        letterOverlay.classList.remove('open');
-        letterOverlay.setAttribute('aria-hidden', 'true');
-        letterSparkles.stop();
-
-        const gift = state.giftAnim.selectedGift;
-        if (gift) {
-          gift.userData.openedCount += 1;
-          resetGiftParts(gift);
-          const d = gift.userData;
-          gift.position.set(
-            Math.cos(d.orbitAngle) * d.orbitRadius,
-            d.orbitHeight,
-            Math.sin(d.orbitAngle) * d.orbitRadius
-          );
-          gift.scale.setScalar(1);
-        }
-
-        giftSpotLight.intensity = 0;
-        state.giftAnim.selectedGift = null;
-        state.giftAnim.phase = 'IDLE';
-        state.giftAnim.timer = 0;
-        controls.enabled = true;
-      }
-
-      closeLetterBtn.addEventListener('click', closeLetterAndReturn);
-
-      function updateGiftOpeningAnimation(dt) {
-        const anim = state.giftAnim;
-        const isOpening = anim.phase !== 'IDLE';
-        const targetDim = isOpening ? 1 : 0;
-        anim.dimFactor += (targetDim - anim.dimFactor) * Math.min(1, dt * 5.2);
-
-        if (!isOpening || !anim.selectedGift) return;
-
-        const gift = anim.selectedGift;
-        const d = gift.userData;
-        anim.timer += dt;
-
-        const forward = new THREE.Vector3();
-        camera.getWorldDirection(forward);
-        const distFromCamera = isMobile ? 7.8 : 6.8;
-        anim.targetPos.copy(camera.position).addScaledVector(forward, distFromCamera);
-
-        if (anim.phase === 'FLY_IN') {
-          const duration = 0.88;
-          const t = Math.min(1, anim.timer / duration);
-          const ease = 1 - Math.pow(1 - t, 3);
-
-          gift.position.lerpVectors(anim.startPos, anim.targetPos, ease);
-          gift.scale.setScalar(THREE.MathUtils.lerp(1.0, 1.72, ease));
-          gift.lookAt(camera.position);
-          gift.rotation.x *= 0.25;
-          gift.rotation.z = 0;
-
-          d.glowSpriteMat.opacity = THREE.MathUtils.lerp(0.38, 0.82, ease);
-          giftSpotLight.position.copy(gift.position).add(new THREE.Vector3(0, 1.4, 1.6));
-          giftSpotLight.intensity = ease * 2.2;
-
-          if (t >= 1) {
-            anim.phase = 'SHAKE';
-            anim.timer = 0;
-          }
-        } else if (anim.phase === 'SHAKE') {
-          const duration = 0.85;
-          const t = Math.min(1, anim.timer / duration);
-          const wobble = Math.sin(t * Math.PI * 6.5) * (1 - t * 0.22);
-
-          gift.position.copy(anim.targetPos);
-          gift.lookAt(camera.position);
-          gift.rotation.z = wobble * 0.22;
-          gift.rotation.y += wobble * 0.14;
-          const pulse = 1.72 + Math.abs(wobble) * 0.08;
-          gift.scale.setScalar(pulse);
-          d.glowSpriteMat.opacity = 0.78 + Math.abs(wobble) * 0.22;
-
-          if (t >= 1) {
-            anim.phase = 'UNWRAP';
-            anim.timer = 0;
-          }
-        } else if (anim.phase === 'UNWRAP') {
-          const duration = 0.72;
-          const t = Math.min(1, anim.timer / duration);
-          const ease = 1 - Math.pow(1 - t, 3);
-
-          gift.position.copy(anim.targetPos);
-          gift.lookAt(camera.position);
-          gift.rotation.z = 0;
-
-          d.bodyRibbonX.scale.set(1 + ease * 0.45, 1 + ease * 0.12, 1 + ease * 0.35);
-          d.bodyRibbonZ.scale.set(1 + ease * 0.35, 1 + ease * 0.12, 1 + ease * 0.45);
-          d.ribbonMat.transparent = true;
-          d.ribbonMat.opacity = Math.max(0, 1 - ease * 0.85);
-
-          d.bowGroup.position.y = d.origBowY + ease * 1.45;
-          d.bowGroup.rotation.y = ease * Math.PI * 2.5;
-          d.bowGroup.scale.setScalar(Math.max(0.01, 1 - ease * 0.35));
-
-          d.lidGroup.position.y = d.origLidY + ease * 0.95;
-          d.lidGroup.position.z = -ease * 0.45;
-          d.lidGroup.rotation.x = -ease * 1.05;
-
-          d.boxMat.emissiveIntensity = 0.18 + ease * 1.35;
-          d.glowSpriteMat.opacity = 0.85 + ease * 0.15;
-          giftSpotLight.intensity = 2.2 + ease * 2.4;
-
-          if (t >= 1) {
-            anim.phase = 'BURST';
-            anim.timer = 0;
-            giftBurst.trigger(gift.position);
-          }
-        } else if (anim.phase === 'BURST') {
-          const duration = 0.52;
-          const t = Math.min(1, anim.timer / duration);
-
-          d.boxMat.transparent = true;
-          d.boxMat.opacity = Math.max(0, 1 - t * 2.2);
-          d.ribbonMat.opacity = 0;
-          d.glowSpriteMat.opacity = Math.max(0, 1 - t * 1.6);
-          gift.scale.setScalar(1.72 * (1 + t * 0.28));
-
-          if (t >= 0.45) {
-            gift.visible = false;
-          }
-
-          if (t >= 1) {
-            anim.phase = 'CARD_OPEN';
-            anim.timer = 0;
-            openLetterModal(d.wishText);
-          }
-        }
-      }
-
-      function setExperienceMode(nextMode) {
-        if (state.mode === nextMode) return;
-        if (state.giftAnim.phase !== 'IDLE') return;
-        state.mode = nextMode;
-        state.targetMorph = nextMode === 'UNIVERSE' ? 1 : 0;
-        if (nextMode === 'TREE') {
-          state.okHoverGift = null;
-          state.okHoldTime = 0;
-          updateCursorRing(0);
-        }
-      }
-
-      function renderHandCornerPreview(landmarks, gestureType) {
-        const ctx = handPreviewCtx;
-        const w = handPreviewCanvas.width;
-        const h = handPreviewCanvas.height;
-
-        ctx.clearRect(0, 0, w, h);
-
-        if (!landmarks) {
-          ctx.save();
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.arc(w * 0.5, h * 0.44, 38, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
-          handGestureTag.textContent = 'Đưa bàn tay vào khung';
-          return;
-        }
-
-        let minX = 1, maxX = 0, minY = 1, maxY = 0;
-        for (const p of landmarks) {
-          const mx = 1 - p.x;
-          if (mx < minX) minX = mx;
-          if (mx > maxX) maxX = mx;
-          if (p.y < minY) minY = p.y;
-          if (p.y > maxY) maxY = p.y;
-        }
-
-        const spanX = Math.max(maxX - minX, 0.18);
-        const spanY = Math.max(maxY - minY, 0.18);
-        const usableW = w * 0.72;
-        const usableH = h * 0.66;
-        const scale = Math.min(usableW / spanX, usableH / spanY);
-        const centerX = (minX + maxX) * 0.5;
-        const centerY = (minY + maxY) * 0.5;
-
-        const pts = landmarks.map((p) => ({
-          x: w * 0.5 + ((1 - p.x) - centerX) * scale,
-          y: h * 0.45 + (p.y - centerY) * scale
-        }));
-
-        let lineColor = 'rgba(245, 200, 105, 0.9)';
-        let glowColor = 'rgba(245, 200, 105, 0.65)';
-        let jointColor = '#fff7e0';
-        let labelText = 'Đang theo dõi tay';
-
-        if (gestureType === 'FIST') {
-          lineColor = 'rgba(52, 211, 153, 0.94)';
-          glowColor = 'rgba(16, 185, 129, 0.7)';
-          jointColor = '#d1fae5';
-          labelText = 'Nắm tay • Cây thông';
-        } else if (gestureType === 'OPEN') {
-          lineColor = 'rgba(56, 189, 248, 0.95)';
-          glowColor = 'rgba(14, 165, 233, 0.72)';
-          jointColor = '#e0f2fe';
-          labelText = 'Mở tay • Quà tặng';
-        } else if (gestureType === 'OK') {
-          lineColor = 'rgba(255, 148, 196, 0.96)';
-          glowColor = 'rgba(244, 114, 182, 0.8)';
-          jointColor = '#ffe4f0';
-          labelText = 'Cử chỉ OK • Mở quà';
-        }
-
-        handGestureTag.textContent = labelText;
-
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.shadowBlur = 14;
-        ctx.shadowColor = glowColor;
-        ctx.strokeStyle = lineColor;
-        ctx.lineWidth = 4.2;
-
-        for (const [a, b] of HAND_CONNECTIONS) {
-          ctx.beginPath();
-          ctx.moveTo(pts[a].x, pts[a].y);
-          ctx.lineTo(pts[b].x, pts[b].y);
-          ctx.stroke();
-        }
-
-        if (gestureType === 'OK') {
-          const cx = (pts[4].x + pts[8].x) * 0.5;
-          const cy = (pts[4].y + pts[8].y) * 0.5;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 16, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(255, 210, 232, 0.95)';
-          ctx.lineWidth = 3;
-          ctx.stroke();
-        }
-
-        const fingerTips = new Set([4, 8, 12, 16, 20]);
-        for (let i = 0; i < pts.length; i++) {
-          const isTip = fingerTips.has(i);
-          ctx.beginPath();
-          ctx.arc(pts[i].x, pts[i].y, isTip ? 6.2 : 4.2, 0, Math.PI * 2);
-          ctx.fillStyle = isTip ? '#ffffff' : jointColor;
-          ctx.fill();
-        }
-
-        ctx.restore();
-      }
-
-      const raycaster = new THREE.Raycaster();
-
-      function updateCursorRing(progress) {
-        const circumference = 125.66;
-        const clamped = Math.max(0, Math.min(1, progress));
-        cursorRingProgress.style.strokeDashoffset = (circumference * (1 - clamped)).toFixed(2);
-      }
-
-      function dist2D(a, b) {
-        return Math.hypot(a.x - b.x, a.y - b.y);
-      }
-
-      function classifyHandGesture(lm) {
-        const wrist = lm[0];
-        const palmSize = Math.max(dist2D(wrist, lm[9]), 0.001);
-
-        const isExtended = (tipIdx, pipIdx) => dist2D(wrist, lm[tipIdx]) > dist2D(wrist, lm[pipIdx]) * 1.13;
-        const isCurled = (tipIdx, pipIdx) => dist2D(wrist, lm[tipIdx]) < dist2D(wrist, lm[pipIdx]) * 1.04;
-
-        const indexExt = isExtended(8, 6);
-        const middleExt = isExtended(12, 10);
-        const ringExt = isExtended(16, 14);
-        const pinkyExt = isExtended(20, 18);
-
-        const indexCurl = isCurled(8, 6);
-        const middleCurl = isCurled(12, 10);
-        const ringCurl = isCurled(16, 14);
-        const pinkyCurl = isCurled(20, 18);
-
-        const pinchRatio = dist2D(lm[4], lm[8]) / palmSize;
-        const otherExtendedCount = (middleExt ? 1 : 0) + (ringExt ? 1 : 0) + (pinkyExt ? 1 : 0);
-
-        if (pinchRatio < 0.36 && otherExtendedCount >= 2) {
-          return {
-            type: 'OK',
-            aimX: 1 - (lm[4].x + lm[8].x) * 0.5,
-            aimY: (lm[4].y + lm[8].y) * 0.5
-          };
-        }
-
-        if (indexCurl && middleCurl && ringCurl && pinkyCurl) {
-          return {
-            type: 'FIST',
-            aimX: 1 - lm[9].x,
-            aimY: lm[9].y
-          };
-        }
-
-        if (indexExt && middleExt && ringExt && pinkyExt && pinchRatio > 0.42) {
-          return {
-            type: 'OPEN',
-            aimX: 1 - lm[9].x,
-            aimY: lm[9].y
-          };
-        }
-
-        return {
-          type: 'NEUTRAL',
-          aimX: 1 - lm[8].x,
-          aimY: lm[8].y
-        };
-      }
-
-      function findTargetGiftAtScreen(normX, normY) {
-        if (state.currentMorph < 0.72 || state.giftAnim.phase !== 'IDLE') return null;
-
-        const ndc = new THREE.Vector2(normX * 2 - 1, -(normY * 2 - 1));
-        raycaster.setFromCamera(ndc, camera);
-        const hits = raycaster.intersectObjects(giftHitMeshes, false);
-        if (hits.length > 0) {
-          return hits[0].object.userData.giftRoot;
-        }
-
-        const pxX = normX * window.innerWidth;
-        const pxY = normY * window.innerHeight;
-        let closestGift = null;
-        let bestDist = isMobile ? 74 : 82;
-        const proj = new THREE.Vector3();
-
-        for (const gift of giftBoxes) {
-          if (!gift.visible) continue;
-          proj.copy(gift.position).project(camera);
-          if (proj.z > 1) continue;
-          const sx = (proj.x * 0.5 + 0.5) * window.innerWidth;
-          const sy = (-proj.y * 0.5 + 0.5) * window.innerHeight;
-          const d = Math.hypot(sx - pxX, sy - pxY);
-          if (d < bestDist) {
-            bestDist = d;
-            closestGift = gift;
-          }
-        }
-        return closestGift;
-      }
-
-      function onHandResults(results) {
-        if (!state.handEnabled) {
-          handCursor.classList.remove('visible', 'ok-mode');
-          return;
-        }
-
-        const landmarksList = results.multiHandLandmarks;
-        if (!landmarksList || landmarksList.length === 0) {
-          state.handVisible = false;
-          state.lastRawGesture = 'NONE';
-          state.gestureStableFrames = 0;
-          state.okHoverGift = null;
-          state.okHoldTime = 0;
-          handCursor.classList.remove('visible', 'ok-mode');
-          updateCursorRing(0);
-          renderHandCornerPreview(null, 'NONE');
-          return;
-        }
-
-        const lm = landmarksList[0];
-        const g = classifyHandGesture(lm);
-        state.handVisible = true;
-
-        renderHandCornerPreview(lm, g.type);
-
-        state.smoothHandX += (g.aimX - state.smoothHandX) * 0.34;
-        state.smoothHandY += (g.aimY - state.smoothHandY) * 0.34;
-
-        const screenX = state.smoothHandX * window.innerWidth;
-        const screenY = state.smoothHandY * window.innerHeight;
-        handCursor.style.transform = `translate3d(${screenX.toFixed(1)}px, ${screenY.toFixed(1)}px, 0)`;
-        handCursor.classList.add('visible');
-
-        if (g.type === state.lastRawGesture) {
-          state.gestureStableFrames++;
-        } else {
-          state.lastRawGesture = g.type;
-          state.gestureStableFrames = 1;
-        }
-
-        if (state.giftAnim.phase !== 'IDLE') {
-          handCursor.classList.remove('ok-mode');
-          updateCursorRing(0);
-          return;
-        }
-
-        if (g.type === 'FIST' && state.gestureStableFrames >= 5) {
-          handCursor.classList.remove('ok-mode');
-          state.okHoverGift = null;
-          state.okHoldTime = 0;
-          updateCursorRing(0);
-          setExperienceMode('TREE');
-        } else if (g.type === 'OPEN' && state.gestureStableFrames >= 5) {
-          handCursor.classList.remove('ok-mode');
-          state.okHoverGift = null;
-          state.okHoldTime = 0;
-          updateCursorRing(0);
-          setExperienceMode('UNIVERSE');
-        } else if (g.type === 'OK' && state.mode === 'UNIVERSE') {
-          handCursor.classList.add('ok-mode');
-          const aimedGift = findTargetGiftAtScreen(state.smoothHandX, state.smoothHandY);
-          if (aimedGift) {
-            if (state.okHoverGift === aimedGift) {
-              state.okHoldTime += 1 / 30;
-            } else {
-              state.okHoverGift = aimedGift;
-              state.okHoldTime = 0.04;
-            }
-            const progress = state.okHoldTime / 0.52;
-            updateCursorRing(progress);
-            if (progress >= 1) {
-              startGiftOpening(aimedGift);
-            }
-          } else {
-            state.okHoverGift = null;
-            state.okHoldTime = Math.max(0, state.okHoldTime - 0.08);
-            updateCursorRing(state.okHoldTime / 0.52);
-          }
-        } else {
-          handCursor.classList.remove('ok-mode');
-          state.okHoverGift = null;
-          state.okHoldTime = Math.max(0, state.okHoldTime - 0.08);
-          updateCursorRing(state.okHoldTime / 0.52);
-        }
-      }
-
-      async function pumpWebcamToMediaPipe() {
-        if (!state.handEnabled || !state.handsInstance) return;
-        if (videoEl.readyState >= 2 && !state.isProcessingFrame) {
-          state.isProcessingFrame = true;
-          try {
-            await state.handsInstance.send({ image: videoEl });
-          } catch (_) {
-          }
-          state.isProcessingFrame = false;
-        }
-        if (state.handEnabled) {
-          requestAnimationFrame(pumpWebcamToMediaPipe);
-        }
-      }
-
-      function updateHandToggleUI() {
-        if (state.handEnabled) {
-          handToggleBtn.classList.add('active');
-          handToggleLabel.textContent = 'Điều khiển bằng tay: Bật';
-          handPreviewBox.classList.add('visible');
-          renderHandCornerPreview(null, 'NONE');
-        } else {
-          handToggleBtn.classList.remove('active');
-          handToggleLabel.textContent = 'Điều khiển bằng tay: Tắt';
-          handPreviewBox.classList.remove('visible');
-          handCursor.classList.remove('visible', 'ok-mode');
-          updateCursorRing(0);
-        }
-      }
-
-      async function enableHandTracking() {
-        if (typeof Hands === 'undefined' || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          state.handEnabled = false;
-          updateHandToggleUI();
-          return false;
-        }
-
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({
-            video: {
-              facingMode: 'user',
-              width: { ideal: 640 },
-              height: { ideal: 480 }
-            },
-            audio: false
-          });
-
-          state.handStream = stream;
-          videoEl.srcObject = stream;
-          await videoEl.play();
-
-          if (!state.handsInstance) {
-            const hands = new Hands({
-              locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
-            });
-            hands.setOptions({
-              maxNumHands: 1,
-              modelComplexity: isMobile ? 0 : 1,
-              minDetectionConfidence: 0.65,
-              minTrackingConfidence: 0.6
-            });
-            hands.onResults(onHandResults);
-            state.handsInstance = hands;
-          }
-
-          state.handEnabled = true;
-          state.handReady = true;
-          updateHandToggleUI();
-          requestAnimationFrame(pumpWebcamToMediaPipe);
-          return true;
-        } catch (_) {
-          state.handEnabled = false;
-          updateHandToggleUI();
-          return false;
-        }
-      }
-
-      function disableHandTracking() {
-        state.handEnabled = false;
-        state.handVisible = false;
-        state.okHoverGift = null;
-        state.okHoldTime = 0;
-
-        if (state.handStream) {
-          state.handStream.getTracks().forEach((track) => track.stop());
-          state.handStream = null;
-        }
-        videoEl.srcObject = null;
-        updateHandToggleUI();
-      }
-
-      let pointerDownPos = { x: 0, y: 0 };
-      let lastTapTime = 0;
-
-      renderer.domElement.addEventListener('pointerdown', (e) => {
-        pointerDownPos.x = e.clientX;
-        pointerDownPos.y = e.clientY;
-        if (state.started && !state.musicStarted) {
-          startBackgroundMusic();
-        }
-      });
-
-      renderer.domElement.addEventListener('pointerup', (e) => {
-        if (!state.started || state.giftAnim.phase !== 'IDLE') return;
-
-        const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-        if (moved > 10) return;
-
-        const normX = e.clientX / window.innerWidth;
-        const normY = e.clientY / window.innerHeight;
-        const now = performance.now();
-
-        if (state.mode === 'TREE') {
-          setExperienceMode('UNIVERSE');
-        } else {
-          const clickedGift = findTargetGiftAtScreen(normX, normY);
-          if (clickedGift) {
-            startGiftOpening(clickedGift);
-          } else if (now - lastTapTime < 340) {
-            setExperienceMode('TREE');
-          }
-          lastTapTime = now;
-        }
-      });
-
-      window.addEventListener('keydown', (e) => {
-        if (!state.started) return;
-        if (e.code === 'Escape' && state.giftAnim.phase === 'CARD_OPEN') {
-          closeLetterAndReturn();
-        } else if (e.code === 'Space' && state.giftAnim.phase === 'IDLE') {
-          e.preventDefault();
-          setExperienceMode(state.mode === 'TREE' ? 'UNIVERSE' : 'TREE');
-        }
-      });
-
-      startBtn.addEventListener('click', async () => {
-        if (state.started) return;
-        state.started = true;
-        startOverlay.classList.add('hidden');
-        handToggleBtn.classList.add('visible');
-        startBackgroundMusic();
-        await enableHandTracking();
-      });
-
-      handToggleBtn.addEventListener('click', async () => {
-        if (state.handEnabled) {
-          disableHandTracking();
-        } else {
-          await enableHandTracking();
-        }
-      });
-
-      const clock = new THREE.Clock();
-
-      function animate() {
-        requestAnimationFrame(animate);
-        const dt = Math.min(clock.getDelta(), 0.05);
-        const elapsed = clock.getElapsedTime();
-
-        const morphSpeed = state.targetMorph > state.currentMorph ? 2.15 : 2.55;
-        state.currentMorph += (state.targetMorph - state.currentMorph) * Math.min(1, dt * morphSpeed);
-        if (Math.abs(state.targetMorph - state.currentMorph) < 0.0008) {
-          state.currentMorph = state.targetMorph;
-        }
-
-        particleTree.mat.uniforms.uTime.value = elapsed;
-        particleTree.mat.uniforms.uMorph.value = state.currentMorph;
-        starfield.mat.uniforms.uTime.value = elapsed;
-        starfield.points.rotation.y = elapsed * 0.012;
-
-        treeGroup.rotation.y += dt * (0.24 * (1 - state.currentMorph * 0.65));
-        const starVisibility = Math.max(0, 1 - state.currentMorph * 2.1);
-        topStar.starGroup.scale.setScalar(Math.max(0.001, starVisibility));
-        topStar.starGroup.visible = starVisibility > 0.01;
-        topStar.starMesh.rotation.y = elapsed * 0.85;
-        topStar.halo.scale.setScalar(4.4 + Math.sin(elapsed * 2.6) * 0.45);
-        topStar.starLight.intensity = 2.2 * starVisibility;
-
-        snowfall.update(dt, elapsed);
-
-        if (state.giftAnim.phase === 'IDLE') {
-          camera.position.y += Math.sin(elapsed * 0.45) * dt * 0.14;
-        }
-
-        const universeVis = THREE.MathUtils.smoothstep(state.currentMorph, 0.22, 0.96);
-        universeGroup.visible = universeVis > 0.005;
-
-        updateGiftOpeningAnimation(dt);
-        giftBurst.update(dt);
-
-        const aimSlow = state.okHoverGift ? 0.35 : 1.0;
-        const dimFactor = state.giftAnim.dimFactor;
-        const orbitTimeScale = (1 - dimFactor * 0.82) * aimSlow;
-
-        if (universeGroup.visible) {
-          for (const leaf of pineLeaves) {
-            const ld = leaf.userData;
-            ld.angle += ld.speed * dt * orbitTimeScale;
-            const r = ld.radius * (0.35 + 0.65 * universeVis);
-            leaf.position.set(
-              Math.cos(ld.angle) * r,
-              ld.yOffset + Math.sin(elapsed * 1.1 + ld.bobPhase) * 0.35,
-              Math.sin(ld.angle) * r
-            );
-            leaf.rotation.x += ld.spinX * dt * orbitTimeScale;
-            leaf.rotation.y += ld.spinY * dt * orbitTimeScale;
-            leaf.scale.setScalar(Math.max(0.001, ld.baseScale * universeVis));
-          }
-
-          const selected = state.giftAnim.selectedGift;
-          for (const gift of giftBoxes) {
-            const gd = gift.userData;
-            const isSelected = gift === selected;
-
-            if (!isSelected) {
-              gd.orbitAngle += gd.orbitSpeed * dt * orbitTimeScale;
-              const r = gd.orbitRadius * (0.28 + 0.72 * universeVis);
-              const bobY = Math.sin(elapsed * 1.35 + gd.bobPhase) * gd.bobAmp;
-
-              gift.position.set(
-                Math.cos(gd.orbitAngle) * r,
-                gd.orbitHeight + bobY,
-                Math.sin(gd.orbitAngle) * r
-              );
-              gift.rotation.y += gd.selfSpinY * dt * orbitTimeScale;
-              gift.rotation.z = gd.tiltZ + Math.sin(elapsed * 1.1 + gd.bobPhase) * 0.06;
-
-              const isHovered = state.okHoverGift === gift;
-              const hoverBoost = isHovered ? 1.18 : 1.0;
-              const targetScale = Math.max(0.001, universeVis * hoverBoost);
-              gift.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), Math.min(1, dt * 8));
-
-              const brightness = 1 - dimFactor * 0.68;
-              gd.boxMat.emissiveIntensity = (isHovered ? 0.58 : gd.baseBoxEmissive) * brightness;
-              gd.ribbonMat.emissiveIntensity = (isHovered ? 0.68 : gd.baseRibbonEmissive) * brightness;
-              gd.glowSpriteMat.opacity = (isHovered ? 0.78 : 0.38) * universeVis * brightness;
-            }
-          }
-        }
-
-        controls.update();
-        renderer.render(scene, camera);
-      }
-
-      animate();
-
-      window.addEventListener('resize', () => {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-        const pr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.65 : 2);
-        renderer.setPixelRatio(pr);
-        particleTree.mat.uniforms.uPixelRatio.value = pr;
-        starfield.mat.uniforms.uPixelRatio.value = pr;
-      });
-    })();
-  </script>
+  <!-- Cảnh 4: Những bức ảnh kỷ niệm -->
+  <div id="gallery-stage" class="stage-layer" aria-hidden="true">
+    <h1 id="gallery-caption" class="gallery-caption">chúc thoa giáng sinh vui vẻ 🎄</h1>
+    <div id="photo-field" class="photo-field"></div>
+  </div>
+
+  <!-- Nhạc nền tự động phát khi nhấn nút mở khóa -->
+  <audio id="bg-music" src="style/nhac.mp3" loop preload="auto"></audio>
+
+  <script src="style/script.js"></script>
 </body>
 </html>
